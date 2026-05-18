@@ -1,0 +1,30 @@
+services:
+  shesh9094-db:
+    image: postgres:16-alpine
+    container_name: shesh9094_db
+    restart: always
+    environment:
+      - POSTGRES_USER=admindev
+      - POSTGRES_PASSWORD=sheshdev1846
+      - POSTGRES_DB=shesh9094
+    ports:
+      - "5433:5432"  # Using 5433 to avoid clashing with your local Postgres
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  shesh9094-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: shesh9094_app
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql+asyncpg://admindev:sheshdev1846@shesh9094-db:5432/shesh9094
+      - ENVIRONMENT=production
+      - PROJECT_NAME=SHESH9094_DIAMOND
+    depends_on:
+      - shesh9094-db
+
+volumes:
+  postgres_data:

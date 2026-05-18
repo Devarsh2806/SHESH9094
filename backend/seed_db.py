@@ -1,8 +1,8 @@
 import asyncio
 from sqlalchemy.ext.asyncio import AsyncSession
-from database.database import async_session_maker
-from database.models import User, Category, Article, Comment, StudyGroup
-from auth.security import get_password_hash
+from app.core.database import async_session_maker
+from app.models import User, Category, Article, Comment, StudyGroup
+from app.core.security import get_password_hash
 
 async def seed_database():
     async with async_session_maker() as session:

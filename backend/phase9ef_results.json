@@ -1,0 +1,2306 @@
+{
+  "headers": {
+    "/api/health": {
+      "status": 503,
+      "headers": {
+        "date": "Mon, 18 May 2026 05:11:14 GMT",
+        "server": "uvicorn",
+        "content-length": "50",
+        "content-type": "application/json",
+        "x-frame-options": "DENY",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-xss-protection": "1; mode=block",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+        "content-security-policy": "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src * data: blob:; media-src * data: blob:; connect-src * ws: wss:;",
+        "connection": "close"
+      }
+    },
+    "/": {
+      "status": 200,
+      "headers": {
+        "date": "Mon, 18 May 2026 05:11:14 GMT",
+        "server": "uvicorn",
+        "content-type": "text/html; charset=utf-8",
+        "content-length": "698",
+        "last-modified": "Thu, 23 Apr 2026 08:28:59 GMT",
+        "etag": "\"cc086372815c7f43aeeea939295f38bf\"",
+        "x-frame-options": "DENY",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-xss-protection": "1; mode=block",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+        "content-security-policy": "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src * data: blob:; media-src * data: blob:; connect-src * ws: wss:;",
+        "connection": "close"
+      }
+    },
+    "/api/auth/login": {
+      "status": 200,
+      "headers": {
+        "date": "Mon, 18 May 2026 05:11:14 GMT",
+        "server": "uvicorn",
+        "content-type": "text/html; charset=utf-8",
+        "content-length": "698",
+        "last-modified": "Thu, 23 Apr 2026 08:28:59 GMT",
+        "etag": "\"cc086372815c7f43aeeea939295f38bf\"",
+        "x-frame-options": "DENY",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-xss-protection": "1; mode=block",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+        "content-security-policy": "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src * data: blob:; media-src * data: blob:; connect-src * ws: wss:;",
+        "connection": "close"
+      }
+    }
+  },
+  "header_verdicts": {
+    "Strict-Transport-Security": {
+      "verdict": "PRESENT",
+      "value": "max-age=31536000; includeSubDomains; preload"
+    },
+    "Content-Security-Policy": {
+      "verdict": "PRESENT",
+      "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src * data: blob:; media-src * data: blob:; connect-src * ws: wss:;"
+    },
+    "X-Frame-Options": {
+      "verdict": "PRESENT",
+      "value": "DENY"
+    },
+    "X-Content-Type-Options": {
+      "verdict": "PRESENT",
+      "value": "nosniff"
+    },
+    "Referrer-Policy": {
+      "verdict": "PRESENT",
+      "value": "strict-origin-when-cross-origin"
+    },
+    "Permissions-Policy": {
+      "verdict": "PRESENT",
+      "value": "camera=(), microphone=(), geolocation=()"
+    },
+    "X-XSS-Protection": {
+      "verdict": "PRESENT",
+      "value": "1; mode=block"
+    },
+    "Access-Control-Allow-Origin": {
+      "verdict": "ABSENT",
+      "value": null
+    }
+  },
+  "db_forensics": {
+    "shesh9094_dev.db": {
+      "size_kb": 144.0,
+      "tables": {
+        "activity_logs": {
+          "rows": 0,
+          "columns": [
+            [
+              "id",
+              "INTEGER"
+            ],
+            [
+              "user_id",
+              "INTEGER"
+            ],
+            [
+              "action_type",
+              "VARCHAR(50)"
+            ],
+            [
+              "created_at",
+              "DATETIME"
+            ]
+          ]
+        },
+        "alembic_version": {
+          "rows": 1,
+          "columns": [
+            [
+              "version_num",
+              "VARCHAR(32)"
+            ]
+          ]
+        },
+        "article_categories": {
+          "rows": 2,
+          "columns": [
+            [
+              "article_id",
+              "INTEGER"
+            ],
+            [
+              "category_id",
+              "INTEGER"
+            ]
+          ]
+        },
+        "articles": {
+          "rows": 1,
+          "columns": [
+            [
+              "id",
+              "INTEGER"
+            ],
+            [
+              "source_url",
+              "VARCHAR(500)"
+            ],
+            [
+              "title",
+              "VARCHAR(500)"
+            ],
+            [
+              "content_text",
+              "TEXT"
+            ],
+            [
+              "ai_summary",
+              "TEXT"
+            ],
+            [
+              "bias_score",
+              "INTEGER"
+            ],
+            [
+              "published_at",
+              "DATETIME"
+            ],
+            [
+              "created_at",
+              "DATETIME"
+            ],
+            [
+              "summary_school",
+              "TEXT"
+            ],
+            [
+              "summary_expert",
+              "TEXT"
+            ],
+            [
+              "hindi_translation",
+              "TEXT"
+            ],
+            [
+              "credibility",
+              "INTEGER"
+            ],
+            [
+              "is_fake_news",
+              "BOOLEAN"
+            ]
+          ]
+        },
+        "bookmarks": {
+          "rows": 0,
+          "columns": [
+            [
+              "id",
+              "INTEGER"
+            ],
+            [
+              "user_id",
+              "INTEGER"
+            ],
+            [
+              "article_id",
+              "INTEGER"
+            ]
+          ]
+        },
+        "categories": {
+          "rows": 69,
+          "columns": [
+            [
+              "id",
+              "INTEGER"
+            ],
+            [
+              "name",
+              "VARCHAR(100)"
+            ],
+            [
+              "description",
+              "VARCHAR(255)"
+            ]
+          ]
+        },
+        "comments": {
+          "rows": 1,
+          "columns": [
+            [
+              "id",
+              "INTEGER"
+            ],
+            [
+              "user_id",
+              "INTEGER"
+            ],
+            [
+              "article_id",
+              "INTEGER"
+            ],
+            [
+              "content",
+              "TEXT"
+            ],
+            [
+              "upvotes",
+              "INTEGER"
+            ],
+            [
+              "created_at",
+              "DATETIME"
+            ]
+          ]
+        },
+        "flashcards": {
+          "rows": 0,
+          "columns": [
+            [
+              "id",
+              "INTEGER"
+            ],
+            [
+              "user_id",
+              "INTEGER"
+            ],
+            [
+              "article_id",
+              "INTEGER"
+            ],
+            [
+              "question",
+              "TEXT"
+            ],
+            [
+              "answer",
+              "TEXT"
+            ],
+            [
+              "next_review_at",
+              "DATETIME"
+            ]
+          ]
+        },
+        "group_members": {
+          "rows": 2,
+          "columns": [
+            [
+              "user_id",
+              "INTEGER"
+            ],
+            [
+              "group_id",
+              "INTEGER"
+            ]
+          ]
+        },
+        "sources": {
+          "rows": 42,
+          "columns": [
+            [
+              "id",
+              "INTEGER"
+            ],
+            [
+              "name",
+              "VARCHAR(200)"
+            ],
+            [
+              "url",
+              "VARCHAR(500)"
+            ],
+            [
+              "reputation_score",
+              "INTEGER"
+            ],
+            [
+              "political_alignment",
+              "VARCHAR(50)"
+            ],
+            [
+              "country_origin",
+              "VARCHAR(50)"
+            ],
+            [
+              "is_trusted_broadcaster",
+              "BOOLEAN"
+            ]
+          ]
+        },
+        "study_groups": {
+          "rows": 1,
+          "columns": [
+            [
+              "id",
+              "INTEGER"
+            ],
+            [
+              "name",
+              "VARCHAR(200)"
+            ],
+            [
+              "description",
+              "TEXT"
+            ],
+            [
+              "created_by",
+              "INTEGER"
+            ],
+            [
+              "created_at",
+              "DATETIME"
+            ]
+          ]
+        },
+        "user_interests": {
+          "rows": 0,
+          "columns": [
+            [
+              "user_id",
+              "INTEGER"
+            ],
+            [
+              "category_id",
+              "INTEGER"
+            ]
+          ]
+        },
+        "user_profiles": {
+          "rows": 0,
+          "columns": [
+            [
+              "id",
+              "INTEGER"
+            ],
+            [
+              "user_id",
+              "INTEGER"
+            ],
+            [
+              "bio",
+              "TEXT"
+            ],
+            [
+              "avatar_url",
+              "VARCHAR(500)"
+            ],
+            [
+              "target_exam_year",
+              "INTEGER"
+            ],
+            [
+              "visibility",
+              "VARCHAR(20)"
+            ],
+            [
+              "social_links",
+              "TEXT"
+            ]
+          ]
+        },
+        "user_settings": {
+          "rows": 0,
+          "columns": [
+            [
+              "id",
+              "INTEGER"
+            ],
+            [
+              "user_id",
+              "INTEGER"
+            ],
+            [
+              "theme_preset",
+              "VARCHAR(50)"
+            ],
+            [
+              "focus_mode",
+              "BOOLEAN"
+            ],
+            [
+              "ai_summary_level",
+              "VARCHAR(20)"
+            ],
+            [
+              "push_notifications",
+              "BOOLEAN"
+            ],
+            [
+              "daily_digest_email",
+              "BOOLEAN"
+            ]
+          ]
+        },
+        "users": {
+          "rows": 13,
+          "columns": [
+            [
+              "id",
+              "INTEGER"
+            ],
+            [
+              "email",
+              "VARCHAR(255)"
+            ],
+            [
+              "hashed_password",
+              "VARCHAR(255)"
+            ],
+            [
+              "full_name",
+              "VARCHAR(100)"
+            ],
+            [
+              "is_active",
+              "BOOLEAN"
+            ],
+            [
+              "is_premium",
+              "BOOLEAN"
+            ],
+            [
+              "created_at",
+              "DATETIME"
+            ],
+            [
+              "current_streak",
+              "INTEGER"
+            ],
+            [
+              "highest_streak",
+              "INTEGER"
+            ],
+            [
+              "is_admin",
+              "BOOLEAN"
+            ],
+            [
+              "subscription_id",
+              "String(100)"
+            ],
+            [
+              "role_clearance",
+              "VARCHAR(50)"
+            ],
+            [
+              "country_code",
+              "VARCHAR(50)"
+            ],
+            [
+              "preferred_language",
+              "VARCHAR(50)"
+            ],
+            [
+              "state_focus",
+              "VARCHAR(50)"
+            ]
+          ]
+        }
+      },
+      "indexes": {
+        "activity_logs": [
+          "ix_activity_logs_id"
+        ],
+        "alembic_version": [
+          "sqlite_autoindex_alembic_version_1"
+        ],
+        "articles": [
+          "sqlite_autoindex_articles_1",
+          "ix_articles_id"
+        ],
+        "bookmarks": [
+          "ix_bookmarks_id"
+        ],
+        "categories": [
+          "sqlite_autoindex_categories_1",
+          "ix_categories_id"
+        ],
+        "comments": [
+          "ix_comments_id"
+        ],
+        "flashcards": [
+          "ix_flashcards_id"
+        ],
+        "sources": [
+          "sqlite_autoindex_sources_1",
+          "ix_sources_id"
+        ],
+        "study_groups": [
+          "ix_study_groups_id"
+        ],
+        "user_profiles": [
+          "sqlite_autoindex_user_profiles_1",
+          "ix_user_profiles_id"
+        ],
+        "user_settings": [
+          "sqlite_autoindex_user_settings_1",
+          "ix_user_settings_id"
+        ],
+        "users": [
+          "ix_users_email",
+          "ix_users_id"
+        ]
+      },
+      "missing_idx": [
+        "articles.user_id",
+        "articles.created_at",
+        "flashcards.user_id",
+        "flashcards.article_id"
+      ],
+      "alembic": [
+        "f5fc672b5ca6"
+      ]
+    },
+    "shesh9094_diamond.db": {
+      "size_kb": 188.0,
+      "tables": {
+        "achievements": {
+          "rows": 0,
+          "columns": [
+            [
+              "id",
+              "INTEGER"
+            ],
+            [
+              "name",
+              "VARCHAR(100)"
+            ],
+            [
+              "description",
+              "VARCHAR(500)"
+            ],
+            [
+              "icon_url",
+              "VARCHAR(500)"
+            ],
+            [
+              "points",
+              "INTEGER"
+            ]
+          ]
+        },
+        "activity_logs": {
+          "rows": 0,
+          "columns": [
+            [
+              "id",
+              "INTEGER"
+            ],
+            [
+              "user_id",
+              "INTEGER"
+            ],
+            [
+              "action_type",
+              "VARCHAR(50)"
+            ],
+            [
+              "created_at",
+              "DATETIME"
+            ]
+          ]
+        },
+        "article_categories": {
+          "rows": 0,
+          "columns": [
+            [
+              "article_id",
+              "INTEGER"
+            ],
+            [
+              "category_id",
+              "INTEGER"
+            ]
+          ]
+        },
+        "articles": {
+          "rows": 0,
+          "columns": [
+            [
+              "id",
+              "INTEGER"
+            ],
+            [
+              "source_id",
+              "INTEGER"
+            ],
+            [
+              "source_url",
+              "VARCHAR(500)"
+            ],
+            [
+              "title",
+              "VARCHAR(500)"
+            ],
+            [
+              "content_text",
+              "TEXT"
+            ],
+            [
+              "ai_summary",
+              "TEXT"
+            ],
+            [
+              "summary_school",
+              "TEXT"
+            ],
+            [
+              "summary_expert",
+              "TEXT"
+            ],
+            [
+              "bias_score",
+              "INTEGER"
+            ],
+            [
+              "credibility",
+              "INTEGER"
+            ],
+            [
+              "published_at",
+              "DATETIME"
+            ],
+            [
+              "created_at",
+              "DATETIME"
+            ]
+          ]
+        },
+        "blockchain_verifications": {
+          "rows": 0,
+          "columns": [
+            [
+              "id",
+              "INTEGER"
+            ],
+            [
+              "article_id",
+              "INTEGER"
+            ],
+            [
+              "transaction_hash",
+              "VARCHAR(100)"
+            ],
+            [
+              "ipfs_cid",
+              "VARCHAR(100)"
+            ],
+            [
+              "network",
+              "VARCHAR(50)"
+            ],
+            [
+              "verified_at",
+              "DATETIME"
+            ]
+          ]
+        },
+        "bookmarks": {
+          "rows": 0,
+          "columns": [
+            [
+              "id",
+              "INTEGER"
+            ],
+            [
+              "user_id",
+              "INTEGER"
+            ],
+            [
+              "article_id",
+              "INTEGER"
+            ],
+            [
+              "collection_id",
+              "INTEGER"
+            ]
+          ]
+        },
+        "categories": {
+          "rows": 0,
+          "columns": [
+            [
+              "id",
+              "INTEGER"
+            ],
+            [
+              "name",
+              "VARCHAR(100)"
+            ],
+            [
+              "description",
+              "VARCHAR(500)"
+            ]
+          ]
+        },
+        "comments": {
+          "rows": 0,
+          "columns": [
+            [
+              "id",
+              "INTEGER"
+            ],
+            [
+              "user_id",
+              "INTEGER"
+            ],
+            [
+              "article_id",
+              "INTEGER"
+            ],
+            [
+              "thread_id",
+              "INTEGER"
+            ],
+            [
+              "content",
+              "TEXT"
+            ],
+            [
+              "created_at",
+              "DATETIME"
+            ]
+          ]
+        },
+        "credibility_scores": {
+          "rows": 0,
+          "columns": [
+            [
+              "id",
+              "INTEGER"
+            ],
+            [
+              "article_id",
+              "INTEGER"
+            ],
+            [
+              "total_score",
+              "INTEGER"
+            ],
+            [
+              "fact_check_confidence",
+              "FLOAT"
+            ],
+            [
+              "bias_index",
+              "FLOAT"
+            ],
+            [
+              "metrics_json",
+              "JSON"
+            ],
+            [
+              "last_updated",
+              "DATETIME"
+            ]
+          ]
+        },
+        "feature_usage": {
+          "rows": 0,
+          "columns": [
+            [
+              "id",
+              "INTEGER"
+            ],
+            [
+              "user_id",
+              "INTEGER"
+            ],
+            [
+              "feature_name",
+              "VARCHAR(100)"
+            ],
+            [
+              "metadata_json",
+              "JSON"
+            ],
+            [
+              "created_at",
+              "DATETIME"
+            ]
+          ]
+        },
+        "flashcards": {
+          "rows": 0,
+          "columns": [
+            [
+              "id",
+              "INTEGER"
+            ],
+            [
+              "user_id",
+              "INTEGER"
+            ],
+            [
+              "article_id",
+              "INTEGER"
+            ],
+            [
+              "question",
+              "TEXT"
+            ],
+            [
+              "answer",
+              "TEXT"
+            ],
+            [
+              "repetition",
+              "INTEGER"
+            ],
+            [
+              "easiness_factor",
+              "FLOAT"
+            ],
+            [
+              "interval",
+              "INTEGER"
+            ],
+            [
+              "next_review_at",
+              "DATETIME"
+            ]
+          ]
+        },
+        "group_members": {
+          "rows": 0,
+          "columns": [
+            [
+              "user_id",
+              "INTEGER"
+            ],
+            [
+              "group_id",
+              "INTEGER"
+            ]
+          ]
+        },
+        "ipfs_records": {
+          "rows": 0,
+          "columns": [
+            [
+              "id",
+              "INTEGER"
+            ],
+            [
+              "file_path",
+              "VARCHAR(500)"
+            ],
+            [
+              "cid",
+              "VARCHAR(100)"
+            ],
+            [
+              "user_id",
+              "INTEGER"
+            ],
+            [
+              "created_at",
+              "DATETIME"
+            ]
+          ]
+        },
+        "leaderboard_entries": {
+          "rows": 0,
+          "columns": [
+            [
+              "id",
+              "INTEGER"
+            ],
+            [
+              "user_id",
+              "INTEGER"
+            ],
+            [
+              "score",
+              "INTEGER"
+            ],
+            [
+              "rank_type",
+              "VARCHAR(50)"
+            ],
+            [
+              "updated_at",
+              "DATETIME"
+            ]
+          ]
+        },
+        "mock_tests": {
+          "rows": 0,
+          "columns": [
+            [
+              "id",
+              "INTEGER"
+            ],
+            [
+              "title",
+              "VARCHAR(200)"
+            ],
+            [
+              "subject",
+              "VARCHAR(100)"
+            ]
+          ]
+        },
+        "practice_questions": {
+          "rows": 0,
+          "columns": [
+            [
+              "id",
+              "INTEGER"
+            ],
+            [
+              "syllabus_id",
+              "INTEGER"
+            ],
+            [
+              "question_text",
+              "TEXT"
+            ],
+            [
+              "option_a",
+              "VARCHAR(500)"
+            ],
+            [
+              "option_b",
+              "VARCHAR(500)"
+            ],
+            [
+              "option_c",
+              "VARCHAR(500)"
+            ],
+            [
+              "option_d",
+              "VARCHAR(500)"
+            ],
+            [
+              "correct_option",
+              "VARCHAR(1)"
+            ],
+            [
+              "explanation",
+              "TEXT"
+            ]
+          ]
+        },
+        "reading_events": {
+          "rows": 0,
+          "columns": [
+            [
+              "id",
+              "INTEGER"
+            ],
+            [
+              "user_id",
+              "INTEGER"
+            ],
+            [
+              "article_id",
+              "INTEGER"
+            ],
+            [
+              "duration_seconds",
+              "INTEGER"
+            ],
+            [
+              "scroll_depth",
+              "INTEGER"
+            ],
+            [
+              "created_at",
+              "DATETIME"
+            ]
+          ]
+        },
+        "session_logs": {
+          "rows": 0,
+          "columns": [
+            [
+              "id",
+              "INTEGER"
+            ],
+            [
+              "user_id",
+              "INTEGER"
+            ],
+            [
+              "login_at",
+              "DATETIME"
+            ],
+            [
+              "logout_at",
+              "DATETIME"
+            ],
+            [
+              "device_info",
+              "VARCHAR(200)"
+            ]
+          ]
+        },
+        "social_threads": {
+          "rows": 0,
+          "columns": [
+            [
+              "id",
+              "INTEGER"
+            ],
+            [
+              "group_id",
+              "INTEGER"
+            ],
+            [
+              "article_id",
+              "INTEGER"
+            ],
+            [
+              "title",
+              "VARCHAR(500)"
+            ],
+            [
+              "created_at",
+              "DATETIME"
+            ]
+          ]
+        },
+        "source_reputations": {
+          "rows": 0,
+          "columns": [
+            [
+              "id",
+              "INTEGER"
+            ],
+            [
+              "source_id",
+              "INTEGER"
+            ],
+            [
+              "domain_authority",
+              "INTEGER"
+            ],
+            [
+              "historical_accuracy",
+              "FLOAT"
+            ],
+            [
+              "ownership_transparency",
+              "INTEGER"
+            ],
+            [
+              "created_at",
+              "DATETIME"
+            ]
+          ]
+        },
+        "sources": {
+          "rows": 0,
+          "columns": [
+            [
+              "id",
+              "INTEGER"
+            ],
+            [
+              "name",
+              "VARCHAR(200)"
+            ],
+            [
+              "url",
+              "VARCHAR(500)"
+            ],
+            [
+              "reputation_score",
+              "INTEGER"
+            ]
+          ]
+        },
+        "study_groups": {
+          "rows": 0,
+          "columns": [
+            [
+              "id",
+              "INTEGER"
+            ],
+            [
+              "name",
+              "VARCHAR(200)"
+            ],
+            [
+              "description",
+              "TEXT"
+            ],
+            [
+              "created_at",
+              "DATETIME"
+            ]
+          ]
+        },
+        "syllabus_targets": {
+          "rows": 0,
+          "columns": [
+            [
+              "id",
+              "INTEGER"
+            ],
+            [
+              "exam_name",
+              "VARCHAR(100)"
+            ],
+            [
+              "paper_code",
+              "VARCHAR(50)"
+            ],
+            [
+              "topic_header",
+              "VARCHAR(200)"
+            ],
+            [
+              "description",
+              "TEXT"
+            ]
+          ]
+        },
+        "user_achievements": {
+          "rows": 0,
+          "columns": [
+            [
+              "id",
+              "INTEGER"
+            ],
+            [
+              "user_id",
+              "INTEGER"
+            ],
+            [
+              "achievement_id",
+              "INTEGER"
+            ],
+            [
+              "awarded_at",
+              "DATETIME"
+            ]
+          ]
+        },
+        "user_interests": {
+          "rows": 0,
+          "columns": [
+            [
+              "user_id",
+              "INTEGER"
+            ],
+            [
+              "category_id",
+              "INTEGER"
+            ]
+          ]
+        },
+        "user_mock_attempts": {
+          "rows": 0,
+          "columns": [
+            [
+              "id",
+              "INTEGER"
+            ],
+            [
+              "user_id",
+              "INTEGER"
+            ],
+            [
+              "test_id",
+              "INTEGER"
+            ],
+            [
+              "score",
+              "FLOAT"
+            ],
+            [
+              "completed_at",
+              "DATETIME"
+            ]
+          ]
+        },
+        "user_notes": {
+          "rows": 0,
+          "columns": [
+            [
+              "id",
+              "INTEGER"
+            ],
+            [
+              "user_id",
+              "INTEGER"
+            ],
+            [
+              "article_id",
+              "INTEGER"
+            ],
+            [
+              "title",
+              "VARCHAR(200)"
+            ],
+            [
+              "content",
+              "TEXT"
+            ],
+            [
+              "last_edited_at",
+              "DATETIME"
+            ]
+          ]
+        },
+        "user_profiles": {
+          "rows": 5,
+          "columns": [
+            [
+              "id",
+              "INTEGER"
+            ],
+            [
+              "user_id",
+              "INTEGER"
+            ],
+            [
+              "bio",
+              "TEXT"
+            ],
+            [
+              "avatar_url",
+              "VARCHAR(500)"
+            ]
+          ]
+        },
+        "user_question_results": {
+          "rows": 0,
+          "columns": [
+            [
+              "id",
+              "INTEGER"
+            ],
+            [
+              "user_id",
+              "INTEGER"
+            ],
+            [
+              "question_id",
+              "INTEGER"
+            ],
+            [
+              "is_correct",
+              "BOOLEAN"
+            ],
+            [
+              "created_at",
+              "DATETIME"
+            ]
+          ]
+        },
+        "user_settings": {
+          "rows": 5,
+          "columns": [
+            [
+              "id",
+              "INTEGER"
+            ],
+            [
+              "user_id",
+              "INTEGER"
+            ],
+            [
+              "theme_preset",
+              "VARCHAR(50)"
+            ],
+            [
+              "focus_mode",
+              "BOOLEAN"
+            ],
+            [
+              "ai_summary_level",
+              "VARCHAR(20)"
+            ]
+          ]
+        },
+        "users": {
+          "rows": 5,
+          "columns": [
+            [
+              "id",
+              "INTEGER"
+            ],
+            [
+              "email",
+              "VARCHAR(255)"
+            ],
+            [
+              "hashed_password",
+              "VARCHAR(255)"
+            ],
+            [
+              "full_name",
+              "VARCHAR(100)"
+            ],
+            [
+              "is_active",
+              "BOOLEAN"
+            ],
+            [
+              "is_admin",
+              "BOOLEAN"
+            ],
+            [
+              "is_premium",
+              "BOOLEAN"
+            ],
+            [
+              "role_clearance",
+              "VARCHAR(50)"
+            ],
+            [
+              "country_code",
+              "VARCHAR(10)"
+            ],
+            [
+              "state_focus",
+              "VARCHAR(50)"
+            ],
+            [
+              "preferred_language",
+              "VARCHAR(50)"
+            ],
+            [
+              "current_streak",
+              "INTEGER"
+            ],
+            [
+              "highest_streak",
+              "INTEGER"
+            ],
+            [
+              "created_at",
+              "DATETIME"
+            ]
+          ]
+        },
+        "workspace_collections": {
+          "rows": 0,
+          "columns": [
+            [
+              "id",
+              "INTEGER"
+            ],
+            [
+              "user_id",
+              "INTEGER"
+            ],
+            [
+              "name",
+              "VARCHAR(200)"
+            ],
+            [
+              "color",
+              "VARCHAR(20)"
+            ],
+            [
+              "created_at",
+              "DATETIME"
+            ]
+          ]
+        }
+      },
+      "indexes": {
+        "achievements": [
+          "sqlite_autoindex_achievements_1"
+        ],
+        "articles": [
+          "sqlite_autoindex_articles_1",
+          "ix_articles_id"
+        ],
+        "blockchain_verifications": [
+          "sqlite_autoindex_blockchain_verifications_1"
+        ],
+        "categories": [
+          "sqlite_autoindex_categories_1"
+        ],
+        "ipfs_records": [
+          "sqlite_autoindex_ipfs_records_1"
+        ],
+        "sources": [
+          "sqlite_autoindex_sources_1"
+        ],
+        "user_profiles": [
+          "sqlite_autoindex_user_profiles_1"
+        ],
+        "user_settings": [
+          "sqlite_autoindex_user_settings_1"
+        ],
+        "users": [
+          "ix_users_email",
+          "ix_users_id"
+        ]
+      },
+      "missing_idx": [
+        "articles.user_id",
+        "articles.created_at",
+        "flashcards.user_id",
+        "flashcards.article_id"
+      ],
+      "alembic": []
+    },
+    "test_prod.db": {
+      "size_kb": 172.0,
+      "tables": {
+        "achievements": {
+          "rows": 0,
+          "columns": [
+            [
+              "id",
+              "INTEGER"
+            ],
+            [
+              "name",
+              "VARCHAR(100)"
+            ],
+            [
+              "description",
+              "VARCHAR(500)"
+            ],
+            [
+              "icon_url",
+              "VARCHAR(500)"
+            ],
+            [
+              "points",
+              "INTEGER"
+            ]
+          ]
+        },
+        "activity_logs": {
+          "rows": 0,
+          "columns": [
+            [
+              "id",
+              "INTEGER"
+            ],
+            [
+              "user_id",
+              "INTEGER"
+            ],
+            [
+              "action_type",
+              "VARCHAR(50)"
+            ],
+            [
+              "created_at",
+              "DATETIME"
+            ]
+          ]
+        },
+        "article_categories": {
+          "rows": 0,
+          "columns": [
+            [
+              "article_id",
+              "INTEGER"
+            ],
+            [
+              "category_id",
+              "INTEGER"
+            ]
+          ]
+        },
+        "articles": {
+          "rows": 0,
+          "columns": [
+            [
+              "id",
+              "INTEGER"
+            ],
+            [
+              "source_id",
+              "INTEGER"
+            ],
+            [
+              "source_url",
+              "VARCHAR(500)"
+            ],
+            [
+              "title",
+              "VARCHAR(500)"
+            ],
+            [
+              "content_text",
+              "TEXT"
+            ],
+            [
+              "ai_summary",
+              "TEXT"
+            ],
+            [
+              "summary_school",
+              "TEXT"
+            ],
+            [
+              "summary_expert",
+              "TEXT"
+            ],
+            [
+              "bias_score",
+              "INTEGER"
+            ],
+            [
+              "credibility",
+              "INTEGER"
+            ],
+            [
+              "published_at",
+              "DATETIME"
+            ],
+            [
+              "created_at",
+              "DATETIME"
+            ]
+          ]
+        },
+        "bookmarks": {
+          "rows": 0,
+          "columns": [
+            [
+              "id",
+              "INTEGER"
+            ],
+            [
+              "user_id",
+              "INTEGER"
+            ],
+            [
+              "article_id",
+              "INTEGER"
+            ],
+            [
+              "collection_id",
+              "INTEGER"
+            ]
+          ]
+        },
+        "categories": {
+          "rows": 0,
+          "columns": [
+            [
+              "id",
+              "INTEGER"
+            ],
+            [
+              "name",
+              "VARCHAR(100)"
+            ],
+            [
+              "description",
+              "VARCHAR(500)"
+            ]
+          ]
+        },
+        "comments": {
+          "rows": 0,
+          "columns": [
+            [
+              "id",
+              "INTEGER"
+            ],
+            [
+              "user_id",
+              "INTEGER"
+            ],
+            [
+              "article_id",
+              "INTEGER"
+            ],
+            [
+              "thread_id",
+              "INTEGER"
+            ],
+            [
+              "content",
+              "TEXT"
+            ],
+            [
+              "upvotes",
+              "INTEGER"
+            ],
+            [
+              "created_at",
+              "DATETIME"
+            ]
+          ]
+        },
+        "credibility_scores": {
+          "rows": 0,
+          "columns": [
+            [
+              "id",
+              "INTEGER"
+            ],
+            [
+              "article_id",
+              "INTEGER"
+            ],
+            [
+              "total_score",
+              "INTEGER"
+            ],
+            [
+              "fact_check_confidence",
+              "FLOAT"
+            ],
+            [
+              "bias_index",
+              "FLOAT"
+            ],
+            [
+              "metrics_json",
+              "JSON"
+            ],
+            [
+              "last_updated",
+              "DATETIME"
+            ]
+          ]
+        },
+        "feature_usage": {
+          "rows": 0,
+          "columns": [
+            [
+              "id",
+              "INTEGER"
+            ],
+            [
+              "user_id",
+              "INTEGER"
+            ],
+            [
+              "feature_name",
+              "VARCHAR(100)"
+            ],
+            [
+              "metadata_json",
+              "JSON"
+            ],
+            [
+              "created_at",
+              "DATETIME"
+            ]
+          ]
+        },
+        "flashcards": {
+          "rows": 0,
+          "columns": [
+            [
+              "id",
+              "INTEGER"
+            ],
+            [
+              "user_id",
+              "INTEGER"
+            ],
+            [
+              "article_id",
+              "INTEGER"
+            ],
+            [
+              "question",
+              "TEXT"
+            ],
+            [
+              "answer",
+              "TEXT"
+            ],
+            [
+              "repetition",
+              "INTEGER"
+            ],
+            [
+              "easiness_factor",
+              "FLOAT"
+            ],
+            [
+              "interval",
+              "INTEGER"
+            ],
+            [
+              "next_review_at",
+              "DATETIME"
+            ]
+          ]
+        },
+        "group_members": {
+          "rows": 0,
+          "columns": [
+            [
+              "user_id",
+              "INTEGER"
+            ],
+            [
+              "group_id",
+              "INTEGER"
+            ]
+          ]
+        },
+        "leaderboard_entries": {
+          "rows": 0,
+          "columns": [
+            [
+              "id",
+              "INTEGER"
+            ],
+            [
+              "user_id",
+              "INTEGER"
+            ],
+            [
+              "score",
+              "INTEGER"
+            ],
+            [
+              "rank_type",
+              "VARCHAR(50)"
+            ],
+            [
+              "updated_at",
+              "DATETIME"
+            ]
+          ]
+        },
+        "mock_tests": {
+          "rows": 0,
+          "columns": [
+            [
+              "id",
+              "INTEGER"
+            ],
+            [
+              "title",
+              "VARCHAR(200)"
+            ],
+            [
+              "subject",
+              "VARCHAR(100)"
+            ]
+          ]
+        },
+        "practice_questions": {
+          "rows": 0,
+          "columns": [
+            [
+              "id",
+              "INTEGER"
+            ],
+            [
+              "syllabus_id",
+              "INTEGER"
+            ],
+            [
+              "question_text",
+              "TEXT"
+            ],
+            [
+              "option_a",
+              "VARCHAR(500)"
+            ],
+            [
+              "option_b",
+              "VARCHAR(500)"
+            ],
+            [
+              "option_c",
+              "VARCHAR(500)"
+            ],
+            [
+              "option_d",
+              "VARCHAR(500)"
+            ],
+            [
+              "correct_option",
+              "VARCHAR(1)"
+            ],
+            [
+              "explanation",
+              "TEXT"
+            ]
+          ]
+        },
+        "reading_events": {
+          "rows": 0,
+          "columns": [
+            [
+              "id",
+              "INTEGER"
+            ],
+            [
+              "user_id",
+              "INTEGER"
+            ],
+            [
+              "article_id",
+              "INTEGER"
+            ],
+            [
+              "duration_seconds",
+              "INTEGER"
+            ],
+            [
+              "scroll_depth",
+              "INTEGER"
+            ],
+            [
+              "created_at",
+              "DATETIME"
+            ]
+          ]
+        },
+        "session_logs": {
+          "rows": 0,
+          "columns": [
+            [
+              "id",
+              "INTEGER"
+            ],
+            [
+              "user_id",
+              "INTEGER"
+            ],
+            [
+              "login_at",
+              "DATETIME"
+            ],
+            [
+              "logout_at",
+              "DATETIME"
+            ],
+            [
+              "device_info",
+              "VARCHAR(200)"
+            ]
+          ]
+        },
+        "social_threads": {
+          "rows": 0,
+          "columns": [
+            [
+              "id",
+              "INTEGER"
+            ],
+            [
+              "group_id",
+              "INTEGER"
+            ],
+            [
+              "article_id",
+              "INTEGER"
+            ],
+            [
+              "title",
+              "VARCHAR(500)"
+            ],
+            [
+              "created_at",
+              "DATETIME"
+            ]
+          ]
+        },
+        "source_reputations": {
+          "rows": 0,
+          "columns": [
+            [
+              "id",
+              "INTEGER"
+            ],
+            [
+              "source_id",
+              "INTEGER"
+            ],
+            [
+              "domain_authority",
+              "INTEGER"
+            ],
+            [
+              "historical_accuracy",
+              "FLOAT"
+            ],
+            [
+              "ownership_transparency",
+              "INTEGER"
+            ],
+            [
+              "created_at",
+              "DATETIME"
+            ]
+          ]
+        },
+        "sources": {
+          "rows": 0,
+          "columns": [
+            [
+              "id",
+              "INTEGER"
+            ],
+            [
+              "name",
+              "VARCHAR(200)"
+            ],
+            [
+              "url",
+              "VARCHAR(500)"
+            ],
+            [
+              "reputation_score",
+              "INTEGER"
+            ]
+          ]
+        },
+        "study_groups": {
+          "rows": 0,
+          "columns": [
+            [
+              "id",
+              "INTEGER"
+            ],
+            [
+              "name",
+              "VARCHAR(200)"
+            ],
+            [
+              "description",
+              "TEXT"
+            ],
+            [
+              "created_at",
+              "DATETIME"
+            ]
+          ]
+        },
+        "syllabus_targets": {
+          "rows": 0,
+          "columns": [
+            [
+              "id",
+              "INTEGER"
+            ],
+            [
+              "exam_name",
+              "VARCHAR(100)"
+            ],
+            [
+              "paper_code",
+              "VARCHAR(50)"
+            ],
+            [
+              "topic_header",
+              "VARCHAR(200)"
+            ],
+            [
+              "description",
+              "TEXT"
+            ]
+          ]
+        },
+        "user_achievements": {
+          "rows": 0,
+          "columns": [
+            [
+              "id",
+              "INTEGER"
+            ],
+            [
+              "user_id",
+              "INTEGER"
+            ],
+            [
+              "achievement_id",
+              "INTEGER"
+            ],
+            [
+              "awarded_at",
+              "DATETIME"
+            ]
+          ]
+        },
+        "user_interests": {
+          "rows": 0,
+          "columns": [
+            [
+              "user_id",
+              "INTEGER"
+            ],
+            [
+              "category_id",
+              "INTEGER"
+            ]
+          ]
+        },
+        "user_mock_attempts": {
+          "rows": 0,
+          "columns": [
+            [
+              "id",
+              "INTEGER"
+            ],
+            [
+              "user_id",
+              "INTEGER"
+            ],
+            [
+              "test_id",
+              "INTEGER"
+            ],
+            [
+              "score",
+              "FLOAT"
+            ],
+            [
+              "completed_at",
+              "DATETIME"
+            ]
+          ]
+        },
+        "user_notes": {
+          "rows": 0,
+          "columns": [
+            [
+              "id",
+              "INTEGER"
+            ],
+            [
+              "user_id",
+              "INTEGER"
+            ],
+            [
+              "article_id",
+              "INTEGER"
+            ],
+            [
+              "title",
+              "VARCHAR(200)"
+            ],
+            [
+              "content",
+              "TEXT"
+            ],
+            [
+              "last_edited_at",
+              "DATETIME"
+            ]
+          ]
+        },
+        "user_profiles": {
+          "rows": 1,
+          "columns": [
+            [
+              "id",
+              "INTEGER"
+            ],
+            [
+              "user_id",
+              "INTEGER"
+            ],
+            [
+              "bio",
+              "TEXT"
+            ],
+            [
+              "avatar_url",
+              "VARCHAR(500)"
+            ],
+            [
+              "selected_goal",
+              "VARCHAR(200)"
+            ],
+            [
+              "interest_map",
+              "TEXT"
+            ],
+            [
+              "language_matrix",
+              "TEXT"
+            ],
+            [
+              "exam_focus",
+              "VARCHAR(100)"
+            ],
+            [
+              "state_focus",
+              "VARCHAR(100)"
+            ]
+          ]
+        },
+        "user_question_results": {
+          "rows": 0,
+          "columns": [
+            [
+              "id",
+              "INTEGER"
+            ],
+            [
+              "user_id",
+              "INTEGER"
+            ],
+            [
+              "question_id",
+              "INTEGER"
+            ],
+            [
+              "is_correct",
+              "BOOLEAN"
+            ],
+            [
+              "created_at",
+              "DATETIME"
+            ]
+          ]
+        },
+        "user_settings": {
+          "rows": 1,
+          "columns": [
+            [
+              "id",
+              "INTEGER"
+            ],
+            [
+              "user_id",
+              "INTEGER"
+            ],
+            [
+              "theme_preset",
+              "VARCHAR(50)"
+            ],
+            [
+              "focus_mode",
+              "BOOLEAN"
+            ],
+            [
+              "ai_summary_level",
+              "VARCHAR(20)"
+            ]
+          ]
+        },
+        "users": {
+          "rows": 1,
+          "columns": [
+            [
+              "id",
+              "INTEGER"
+            ],
+            [
+              "email",
+              "VARCHAR(255)"
+            ],
+            [
+              "hashed_password",
+              "VARCHAR(255)"
+            ],
+            [
+              "full_name",
+              "VARCHAR(100)"
+            ],
+            [
+              "is_active",
+              "BOOLEAN"
+            ],
+            [
+              "is_admin",
+              "BOOLEAN"
+            ],
+            [
+              "is_premium",
+              "BOOLEAN"
+            ],
+            [
+              "role_clearance",
+              "VARCHAR(50)"
+            ],
+            [
+              "country_code",
+              "VARCHAR(10)"
+            ],
+            [
+              "state_focus",
+              "VARCHAR(50)"
+            ],
+            [
+              "preferred_language",
+              "VARCHAR(50)"
+            ],
+            [
+              "current_streak",
+              "INTEGER"
+            ],
+            [
+              "highest_streak",
+              "INTEGER"
+            ],
+            [
+              "created_at",
+              "DATETIME"
+            ]
+          ]
+        },
+        "workspace_collections": {
+          "rows": 0,
+          "columns": [
+            [
+              "id",
+              "INTEGER"
+            ],
+            [
+              "user_id",
+              "INTEGER"
+            ],
+            [
+              "name",
+              "VARCHAR(200)"
+            ],
+            [
+              "color",
+              "VARCHAR(20)"
+            ],
+            [
+              "created_at",
+              "DATETIME"
+            ]
+          ]
+        }
+      },
+      "indexes": {
+        "achievements": [
+          "sqlite_autoindex_achievements_1"
+        ],
+        "articles": [
+          "sqlite_autoindex_articles_1",
+          "ix_articles_id"
+        ],
+        "categories": [
+          "sqlite_autoindex_categories_1"
+        ],
+        "sources": [
+          "sqlite_autoindex_sources_1"
+        ],
+        "user_profiles": [
+          "sqlite_autoindex_user_profiles_1"
+        ],
+        "user_settings": [
+          "sqlite_autoindex_user_settings_1"
+        ],
+        "users": [
+          "ix_users_id",
+          "ix_users_email"
+        ]
+      },
+      "missing_idx": [
+        "articles.user_id",
+        "articles.created_at",
+        "flashcards.user_id",
+        "flashcards.article_id"
+      ],
+      "alembic": []
+    }
+  }
+}

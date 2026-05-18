@@ -1,0 +1,71 @@
+# ==========================================
+# SHESH9094 — .gitignore
+# ==========================================
+
+# ----- SECRETS / ENV -----
+.env
+.env.*
+!.env.example
+!.env.production.template
+
+# ----- Python -----
+backend/venv/
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+.eggs/
+*.sqlite3
+*.db
+
+# ----- Node / Frontend -----
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/build/
+.npm/
+
+# ----- Build & lint reports -----
+frontend/build_output*.txt
+frontend/lint*.txt
+frontend/lint*.json
+frontend/lint_results.txt
+
+# ----- Logs -----
+*.log
+backend_logs.txt
+
+# ----- Test artifacts -----
+backend/reg_test.json
+backend/test_prod.db
+backend/scratch/
+backend/tests/__pycache__/
+
+# ----- Database files -----
+*.db
+*.sqlite
+
+# ----- VS Code -----
+.vscode/
+
+# ----- OS files -----
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ----- Docker -----
+# (keep docker-compose.yml and Dockerfile — they are safe)
+
+# ----- Python cache in alembic -----
+backend/alembic/versions/__pycache__/
+
+# ----- Storage / uploads -----
+backend/storage/
+storage/
+
+# ----- Misc -----
+*.bak
+*.tmp

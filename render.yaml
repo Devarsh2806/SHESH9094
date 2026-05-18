@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: shesh9094-diamond-intelligence
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free # Can upgrade to standard for more computing power
+    envVars:
+      - key: PORT
+        value: 8000
+      - key: FRONTEND_URL
+        value: https://shesh9094-diamond-intelligence.onrender.com 
+      - key: DATABASE_URL
+        sync: false
+      - key: SECRET_KEY
+        sync: false
+      - key: GOOGLE_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: VITE_API_BASE_URL
+        value: https://shesh9094-diamond-intelligence.onrender.com/api

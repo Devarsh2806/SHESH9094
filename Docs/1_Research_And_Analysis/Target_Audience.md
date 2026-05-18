@@ -1,9 +1,5 @@
-# Target Audience Analysis
+# Target Audience
 
-## Demographics
-
-## User Personas
-
-- UPSC Aspirants
-- General Students
-- Daily Readers
+- Primary: UPSC/Civil Services Aspirants (Age 21-32).
+- Secondary: Academic Researchers and Data Journalists.
+- Scale: Targeted reach of 130M users in Phase 2.

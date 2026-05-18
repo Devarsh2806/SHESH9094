@@ -1,10 +1,3 @@
-# Problem Statement
+# Problem Statement: SHESH9094
 
-## Overview
-
-## Specific Problems Addressed
-
-- Civil services prep challenges
-- Fake news and misinformation
-
-## Scope
+SHESH9094 addresses the critical knowledge gap for 130 million UPSC aspirants and global scholars. Traditional news platforms suffer from 'Information Overload' and 'Echo Chambers'. Our platform uses AI to provide unbiased, structured, and syllabus-aligned intelligence.

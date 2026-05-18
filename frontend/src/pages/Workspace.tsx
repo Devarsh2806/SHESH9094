@@ -1,21 +1,17 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Sparkles, BrainCircuit, Headphones, History } from 'lucide-react';
-import apiClient from '../api/client';
 import { useNavigate } from 'react-router-dom';
+
+const INITIAL_CARDS = [
+    { question: "What is generative AI's primary use in legislative tracking?", answer: "It passively observes the formulation of parliamentary bills to extract discrepancies natively." },
+    { question: "How does the system ensure zero political bias?", answer: "By mapping strict LLM parameters through the Hybrid Bias-Neutralization Engine." }
+];
 
 export default function Workspace() {
     const navigate = useNavigate();
-    const [flashcards, setFlashcards] = useState([{ question: "Loading Global AI Extraction...", answer: "" }]);
+    const [flashcards] = useState(INITIAL_CARDS);
     const [flipped, setFlipped] = useState(false);
     const [currentIdx, setCurrentIdx] = useState(0);
-
-    useEffect(() => {
-        // Simulating the dynamic fetch from the flashcard_engine
-        setFlashcards([
-            { question: "What is generative AI's primary use in legislative tracking?", answer: "It passively observes the formulation of parliamentary bills to extract discrepancies natively." },
-            { question: "How does the system ensure zero political bias?", answer: "By mapping strict LLM parameters through the Hybrid Bias-Neutralization Engine." }
-        ]);
-    }, []);
 
     const nextCard = () => {
         setFlipped(false);
@@ -28,7 +24,7 @@ export default function Workspace() {
         <div className="min-h-screen bg-slate-900 p-8 font-['Inter'] text-white">
             <nav className="flex justify-between items-center mb-12">
                 <div>
-                    <h1 className="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-rose-400 flex items-center">
+                    <h1 className="text-3xl font-extrabold text-transparent bg-clip-text bg-linear-to-r from-orange-400 to-rose-400 flex items-center">
                         <BrainCircuit className="w-8 h-8 mr-3 text-orange-400" />
                         UPSC Edge Workspace
                     </h1>

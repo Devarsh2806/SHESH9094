@@ -12,8 +12,8 @@ import os
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 # IMPORT OUR MODELS AND ASYNC DB
-from database.database import Base, DATABASE_URL
-import database.models  # Crucial to import models so Base registers them
+from app.core.database import Base, DATABASE_URL
+import app.models  # Crucial to import models aggregator so Base registers them
 
 config = context.config
 
