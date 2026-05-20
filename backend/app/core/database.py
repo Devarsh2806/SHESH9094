@@ -1,4 +1,8 @@
 import logging
+from urllib.parse import urlparse
+
+from fastapi import Request
+
 import sqlalchemy
 from sqlalchemy.ext.asyncio import create_async_engine, AsyncSession, async_sessionmaker
 from sqlalchemy.orm import declarative_base
@@ -9,6 +13,20 @@ logger = logging.getLogger(__name__)
 # ── SUPABASE POSTGRESQL — Production Engine ──
 # URL scheme is already validated and normalised to postgresql+asyncpg:// by config.py
 DATABASE_URL = settings.DATABASE_URL
+
+
+def _asyncpg_use_ssl(database_url: str) -> bool:
+    """TLS for cloud (Supabase, RDS, etc.); off for local/docker Postgres without SSL."""
+    try:
+        parsed = urlparse(
+            database_url.replace("postgresql+asyncpg://", "http://", 1)
+        )
+    except Exception:
+        return True
+    host = (parsed.hostname or "").lower()
+    if host in ("localhost", "127.0.0.1", "::1", "shesh9094-db"):
+        return False
+    return True
 
 # ── Debug: confirm actual DB host (credentials masked) ──
 _host = DATABASE_URL.split("@")[-1] if "@" in DATABASE_URL else DATABASE_URL
@@ -28,6 +46,12 @@ assert "sqlite" not in DATABASE_URL.lower(), "SQLite is not allowed in this proj
 #   pool_recycle=1800     — recycle every 30 min before Supabase idle-timeout kills them
 #   pool_timeout=3        — fail fast (3s) so tests don't hang on offline Supabase
 #   connect_timeout=3     — asyncpg TCP handshake timeout
+_connect_args = {"timeout": 3}
+if _asyncpg_use_ssl(DATABASE_URL):
+    _connect_args["ssl"] = True
+else:
+    _connect_args["ssl"] = False
+
 engine = create_async_engine(
     DATABASE_URL,
     echo=False,
@@ -36,10 +60,7 @@ engine = create_async_engine(
     pool_recycle=1800,
     pool_timeout=3,           # CHANGED from 30→3: fast-fail for test environments
     pool_pre_ping=True,
-    connect_args={
-        "ssl": "require",
-        "timeout": 3,         # asyncpg TCP connect timeout (seconds)
-    },
+    connect_args=_connect_args,
 )
 
 async_session_maker = async_sessionmaker(
@@ -49,8 +70,29 @@ async_session_maker = async_sessionmaker(
 Base = declarative_base()
 
 
-async def get_db():
-    """FastAPI dependency — yields an async DB session, auto-closes on exit."""
+async def get_db(request: "Request"):
+    """
+    FastAPI dependency — yields an async DB session, auto-closes on exit.
+
+    Degraded-mode guard: if app.state.db_healthy is False (set by lifespan
+    when the DB probe failed at startup), raise HTTP 503 immediately instead
+    of letting asyncpg throw a raw connection error that becomes a 500.
+    """
+    from fastapi import HTTPException as _HTTPException
+    db_healthy = getattr(getattr(request.app, "state", None), "db_healthy", True)
+    if not db_healthy:
+        raise _HTTPException(
+            status_code=503,
+            detail={
+                "error": "Database unavailable",
+                "message": (
+                    "The database is currently unreachable. "
+                    "Auth and article endpoints require DB. "
+                    "RSS/AI/Market endpoints are still live."
+                ),
+                "retry_after": 30,
+            },
+        )
     async with async_session_maker() as session:
         yield session
 

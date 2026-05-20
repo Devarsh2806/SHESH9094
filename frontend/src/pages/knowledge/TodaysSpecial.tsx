@@ -27,10 +27,8 @@ export default function TodaysSpecial() {
 
   const { history: todayHistory, article_of_the_day: articleOfDay, quote } = todaySpecial;
 
-  // Use live quote or fallback
-  const displayQuote = quote || { text: "Knowledge is power. Information is liberating.", author: "Kofi Annan" };
-  // Use live article or rotating fallback
-  const displayArticle = articleOfDay || { number: "Article 21", title: "Right to Life & Personal Liberty", gs: "GS2", desc: "No person shall be deprived of his life or personal liberty except according to procedure established by law." };
+  const displayQuote = quote;
+  const displayArticle = articleOfDay;
 
   return (
     <AppLayout>
@@ -60,13 +58,15 @@ export default function TodaysSpecial() {
               <div className="h-6 bg-[hsl(var(--bg-elevated))] rounded-xl mx-auto w-3/4" />
               <div className="h-4 bg-[hsl(var(--bg-elevated))] rounded-xl mx-auto w-1/4" />
             </div>
-          ) : (
+          ) : displayQuote ? (
             <>
               <p className="text-xl font-medium text-[hsl(var(--text-primary))] italic leading-relaxed mb-4 relative z-10">
                 "{displayQuote.text}"
               </p>
               <p className="text-sm text-[hsl(var(--text-muted))] uppercase tracking-widest relative z-10">— {displayQuote.author}</p>
             </>
+          ) : (
+            <p className="text-sm text-[hsl(var(--text-muted))] italic">Quote loading from backend...</p>
           )}
         </div>
 
@@ -107,7 +107,7 @@ export default function TodaysSpecial() {
                 <div className="h-6 bg-[hsl(var(--bg-elevated))] rounded w-1/2" />
                 <div className="h-16 bg-[hsl(var(--bg-elevated))] rounded" />
               </div>
-            ) : (
+            ) : displayArticle ? (
               <div className="space-y-2">
                 <div className="badge badge-primary text-[10px]">Polity · {displayArticle.gs}</div>
                 <h4 className="text-base font-bold text-[hsl(var(--text-primary))]">{displayArticle.number} — {displayArticle.title}</h4>
@@ -119,6 +119,8 @@ export default function TodaysSpecial() {
                   Deep Dive Analysis <ChevronRight size={10} />
                 </button>
               </div>
+            ) : (
+              <p className="text-sm text-[hsl(var(--text-muted))] italic">Article of the day loading from backend...</p>
             )}
           </div>
         </div>

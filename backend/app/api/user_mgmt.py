@@ -122,6 +122,113 @@ async def get_activity(current_user: User = Depends(get_current_user), db: Async
     }
 
 
+@router.get("/history")
+async def get_user_history(current_user: User = Depends(get_current_user), db: AsyncSession = Depends(get_db)):
+    """
+    Aggregated interaction history from reading_events, bookmarks, and activity_logs.
+    Used by the frontend History page (replaces mock data).
+    """
+    from sqlalchemy.orm import selectinload
+    from app.models.analytics import ReadingEvent
+    from app.models.workspace import Bookmark
+    from app.models.article import Article
+
+    # ── Reading events (with article + source) ─────────────────────────────
+    re_result = await db.execute(
+        select(ReadingEvent)
+        .options(
+            selectinload(ReadingEvent.article).selectinload(Article.source),
+        )
+        .where(ReadingEvent.user_id == current_user.id)
+        .order_by(ReadingEvent.created_at.desc())
+        .limit(100)
+    )
+    reading_out = []
+    for ev in re_result.scalars().all():
+        art = ev.article
+        title = art.title if art else f"Article #{ev.article_id}"
+        source = art.source.name if art and art.source else "Unknown"
+        pct = min(100, max(0, int(ev.scroll_depth or 0)))
+        mins = max(0, int(ev.duration_seconds or 0) // 60)
+        reading_out.append(
+            {
+                "id": ev.id,
+                "title": title,
+                "source": source,
+                "readAt": ev.created_at.isoformat() if ev.created_at else None,
+                "percent": pct,
+                "timeSpentMinutes": mins,
+            }
+        )
+
+    # ── Saved (bookmarks) ───────────────────────────────────────────────────
+    bm_result = await db.execute(
+        select(Bookmark)
+        .options(selectinload(Bookmark.article))
+        .where(Bookmark.user_id == current_user.id)
+        .order_by(Bookmark.id.desc())
+        .limit(100)
+    )
+    saved_out = []
+    for bm in bm_result.scalars().all():
+        art = bm.article
+        title = art.title if art else f"Article #{bm.article_id}"
+        saved_out.append(
+            {
+                "id": bm.id,
+                "title": title,
+                "savedAt": art.created_at.isoformat() if art and art.created_at else None,
+            }
+        )
+
+    # ── Activity-derived search + AI rows ──────────────────────────────────
+    act_result = await db.execute(
+        select(ActivityLog)
+        .where(ActivityLog.user_id == current_user.id)
+        .order_by(ActivityLog.created_at.desc())
+        .limit(200)
+    )
+    searches_out = []
+    ai_out = []
+    for log in act_result.scalars().all():
+        at = log.action_type or ""
+        if at.upper().startswith("SEARCH:"):
+            # Format SEARCH:query|n
+            rest = at.split(":", 1)[1] if ":" in at else ""
+            parts = rest.rsplit("|", 1)
+            qpart = parts[0] if parts else ""
+            nres = 0
+            if len(parts) == 2 and parts[1].startswith("n="):
+                try:
+                    nres = int(parts[1][2:])
+                except ValueError:
+                    nres = 0
+            searches_out.append(
+                {
+                    "query": qpart,
+                    "at": log.created_at.isoformat() if log.created_at else None,
+                    "results": nres,
+                }
+            )
+        elif at.upper().startswith("AI:"):
+            ai_out.append(
+                {
+                    "query": at[3:].strip() or "(empty)",
+                    "at": log.created_at.isoformat() if log.created_at else None,
+                }
+            )
+
+    return {
+        "success": True,
+        "data": {
+            "reading": reading_out,
+            "searches": searches_out,
+            "saved": saved_out,
+            "aiQueries": ai_out,
+        },
+    }
+
+
 @router.get("/registry")
 async def get_user_registry(current_user: User = Depends(get_current_user), db: AsyncSession = Depends(get_db)):
     """Legacy registry — admin route now at /api/admin/users."""

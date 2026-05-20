@@ -65,6 +65,9 @@ backend/alembic/versions/__pycache__/
 # ----- Storage / uploads -----
 backend/storage/
 storage/
+# Token blacklist persistence (contains token hashes — never commit)
+backend/app/core/token_blacklist.json
+*/token_blacklist.json
 
 # ----- Misc -----
 *.bak

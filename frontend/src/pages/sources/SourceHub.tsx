@@ -14,8 +14,9 @@ export default function Sources() {
 
   useEffect(() => {
     api.intelligence.getSources()
-      .then((data: Source[]) => {
-        setSources(data);
+      .then((data: unknown) => {
+        // Guard: ensure data is always an array regardless of API response shape
+        setSources(Array.isArray(data) ? data as Source[] : []);
         setIsLoading(false);
       })
       .catch((err: Error) => {

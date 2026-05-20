@@ -88,7 +88,7 @@ async def lifespan(app: FastAPI):
                 await conn.run_sync(Base.metadata.create_all)
             return await verify_db_connection()
 
-        db_ok = await asyncio.wait_for(_startup_db(), timeout=5.0)
+        db_ok = await asyncio.wait_for(_startup_db(), timeout=float(os.environ.get("DB_STARTUP_TIMEOUT_SEC", "25")))
         if db_ok:
             logger.info("db_ready", extra={"event": "db_schema_synced", "target": "supabase"})
         else:
@@ -99,11 +99,17 @@ async def lifespan(app: FastAPI):
             "Auth and article DB endpoints will return 503. RSS/AI/Market endpoints are LIVE."
         )
     except Exception as exc:
-        logger.warning(
-            "⚠️  DB connection failed: %s — starting in DEGRADED mode. "
-            "Auth and article DB endpoints will return 503. RSS/AI/Market endpoints are LIVE.",
-            exc
-        )
+        # Full traceback once at startup when DB_DIAG=1
+        if os.environ.get("DB_DIAG", "").lower() in ("1", "true", "yes"):
+            logger.exception(
+                "DB startup failed — full traceback (DB_DIAG=1); starting DEGRADED"
+            )
+        else:
+            logger.warning(
+                "⚠️  DB connection failed: %s — starting in DEGRADED mode. "
+                "Auth and article DB endpoints will return 503. RSS/AI/Market endpoints are LIVE.",
+                exc,
+            )
         # DO NOT raise — graceful degradation is better than full outage
     app.state.db_healthy = db_ok
     yield
@@ -318,17 +324,23 @@ app.include_router(api_router, prefix=settings.API_V1_STR)
 @app.get("/api/health", tags=["System"])
 async def api_health(request: Request):
     """
-    OPERATIONAL FIX: Health endpoint now truthfully reports DB status.
-    Returns 'degraded' (503) if DB is unreachable, not 'ok'.
-    Monitoring tools (UptimeRobot, Railway) will correctly detect DB outages.
+    Live SELECT 1 on each request (non-test) so status matches the database right now
+    and the app recovers if Postgres comes up after startup. Refreshes app.state.db_healthy.
+
+    Under TESTING=1, uses lifespan state only so pytest never opens a real TCP socket.
     """
-    db_healthy = getattr(request.app.state, "db_healthy", False)
+    _is_testing = os.environ.get("TESTING", "").lower() in ("1", "true", "yes")
+    if _is_testing:
+        db_healthy = getattr(request.app.state, "db_healthy", False)
+    else:
+        db_healthy = await verify_db_connection()
+        request.app.state.db_healthy = db_healthy
     status_code = 200 if db_healthy else 503
     from fastapi.responses import JSONResponse
     return JSONResponse(
         status_code=status_code,
         content={
-            "status": "ok" if db_healthy else "degraded",
+            "status": "healthy" if db_healthy else "degraded",
             "db": db_healthy,
             "version": settings.VERSION,
         },
@@ -359,8 +371,12 @@ async def root():
 
 
 # ── SPA CATCH-ALL (must be LAST so it does not shadow other routes) ──
+# CRITICAL: /api/* paths must NEVER fall through to the SPA — return JSON 404.
 @app.get("/{path:path}")
 async def spa(path: str):
+    # Block any /api/* paths from serving HTML — guarantees JSON error contract
+    if path.startswith("api/") or path == "api":
+        return JSONResponse(status_code=404, content={"error": "API endpoint not found", "path": f"/{path}"})
     index = os.path.join(STATIC_DIR, "index.html")
     if os.path.exists(index):
         return FileResponse(index)

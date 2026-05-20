@@ -1,3 +1,4 @@
+import asyncio
 from fastapi import APIRouter, Depends, Query, HTTPException
 from typing import List, Dict, Any, Optional
 from datetime import datetime, timezone
@@ -15,7 +16,15 @@ async def get_indices() -> List[Dict]:
     Strategy: yfinance (real) → realistic simulation fallback.
     Cache: 60-second TTL.
     """
-    return market_service.get_live_indices()
+    # 5s timeout prevents yfinance from blocking the response for 15s on network failure
+    try:
+        return await asyncio.wait_for(
+            asyncio.to_thread(market_service.get_live_indices),
+            timeout=5.0
+        )
+    except asyncio.TimeoutError:
+        # Fall back to simulation immediately — market_service.get_live_indices handles this
+        return market_service._get_simulated_indices()
 
 
 @router.get("/status", summary="Global Market Open/Closed Status")
@@ -65,8 +74,15 @@ async def get_fear_greed_index() -> Dict:
     Phase 2: Integrate CNN Fear & Greed API for real data.
     """
     import random
-    # Compute based on index momentum (simplified)
-    indices = market_service.get_live_indices()
+    # Compute based on index momentum (simplified) — wrapped in to_thread to avoid blocking the event loop
+    try:
+        indices = await asyncio.wait_for(
+            asyncio.to_thread(market_service.get_live_indices),
+            timeout=4.0
+        )
+    except (asyncio.TimeoutError, Exception):
+        indices = []
+
     if indices:
         avg_change = sum(i.get("percent", 0) for i in indices) / len(indices)
         # Map avg_change to 0-100 scale: -3% = 0 (extreme fear), +3% = 100 (extreme greed)

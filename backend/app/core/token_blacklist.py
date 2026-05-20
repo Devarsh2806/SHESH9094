@@ -1,9 +1,7 @@
 """
 JWT Token Blacklist — SHESH9094
 =================================
-In-memory token revocation store. Backed by a TTL-aware set so revoked tokens
-are automatically expired when their natural JWT expiry passes, preventing
-unbounded memory growth.
+In-memory token revocation store with optional file-backed persistence.
 
 Architecture decision:
   - Redis is NOT required for single-process deployment (Render/Railway free tier).
@@ -12,30 +10,79 @@ Architecture decision:
   - Keys: SHA-256 hash of the raw JWT string (never store the token itself).
   - Value: expiry timestamp (float UTC) — used for cleanup.
 
+Persistence:
+  - At startup, expired entries are filtered out automatically.
+  - At shutdown / periodic flush, valid entries are written to
+    BLACKLIST_PERSISTENCE_FILE (env var) or backend/storage/token_blacklist.json.
+  - This survives server restarts within the token's natural TTL.
+
 Usage:
   from app.core.token_blacklist import blacklist
   blacklist.revoke(token_string, expires_at_utc_timestamp)
   blacklist.is_revoked(token_string)  # → bool
 """
 import hashlib
+import json
 import logging
+import os
 import time
+from pathlib import Path
 from threading import Lock
 
 logger = logging.getLogger("shesh9094.token_blacklist")
 
 _CLEANUP_INTERVAL = 300  # Run cleanup every 5 minutes
 
+# ── Persistence file — survives server restarts ────────────────────────────────
+_PERSIST_PATH = Path(
+    os.environ.get(
+        "BLACKLIST_PERSISTENCE_FILE",
+        Path(__file__).resolve().parents[3] / "storage" / "token_blacklist.json",
+    )
+)
+
+
+def _load_persisted() -> dict[str, float]:
+    """Load non-expired entries from the persistence file at startup."""
+    try:
+        _PERSIST_PATH.parent.mkdir(parents=True, exist_ok=True)
+        if _PERSIST_PATH.exists():
+            raw = json.loads(_PERSIST_PATH.read_text(encoding="utf-8"))
+            now = time.time()
+            # Filter out already-expired entries on load
+            valid = {h: exp for h, exp in raw.items() if isinstance(exp, (int, float)) and exp > now}
+            if valid:
+                logger.info(
+                    "blacklist_loaded",
+                    extra={"event": "blacklist_loaded", "count": len(valid)},
+                )
+            return valid
+    except Exception as exc:
+        logger.warning("blacklist_load_failed", extra={"event": "blacklist_load_failed", "error": str(exc)})
+    return {}
+
+
+def _flush_to_disk(store: dict[str, float]) -> None:
+    """Write current valid entries to disk. Called on revoke and cleanup."""
+    try:
+        _PERSIST_PATH.parent.mkdir(parents=True, exist_ok=True)
+        now = time.time()
+        valid = {h: exp for h, exp in store.items() if exp > now}
+        _PERSIST_PATH.write_text(json.dumps(valid), encoding="utf-8")
+    except Exception as exc:
+        logger.warning("blacklist_flush_failed", extra={"event": "blacklist_flush_failed", "error": str(exc)})
+
 
 class TokenBlacklist:
     """
-    Thread-safe in-memory JWT revocation store.
+    Thread-safe JWT revocation store with file-backed persistence.
     Entries auto-expire when the JWT's natural exp passes — zero memory leak.
+    Revocations survive server restarts within the token's natural TTL.
     """
 
     def __init__(self):
         # { token_hash: expiry_unix_ts }
-        self._store: dict[str, float] = {}
+        self._store: dict[str, float] = _load_persisted()
         self._lock = Lock()
         self._last_cleanup: float = time.time()
 
@@ -55,6 +102,7 @@ class TokenBlacklist:
         token_hash = self._hash(token)
         with self._lock:
             self._store[token_hash] = expires_at
+            _flush_to_disk(self._store)
         logger.info(
             "token_revoked",
             extra={"event": "token_revoked", "hash_prefix": token_hash[:8]},
@@ -88,6 +136,8 @@ class TokenBlacklist:
             for h in expired:
                 del self._store[h]
             self._last_cleanup = now
+            if expired:
+                _flush_to_disk(self._store)
         if expired:
             logger.info(
                 "blacklist_cleanup",

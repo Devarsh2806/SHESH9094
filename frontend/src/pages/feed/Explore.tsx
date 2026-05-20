@@ -23,7 +23,8 @@ const CATEGORIES_GRID = [
   { name: 'Awards & Honours', icon: '🏆', count: 67, color: '#EAB308', upsc: 'GS1' },
 ];
 
-const EDITOR_PICKS = ['Supreme Court Electoral Bonds Ruling', 'ISRO Gaganyaan Milestone', 'India GDP Upgrade', 'AI Mission Launch'];
+
+
 
 export default function Explore() {
   const { articles } = useSelector((s: RootState) => s.news);
@@ -93,17 +94,25 @@ export default function Explore() {
         </button>
       </form>
 
-      {/* Editor's Picks */}
-      <div className="mb-8">
-        <h2 className="font-bold text-[hsl(var(--text-primary))] mb-3 flex items-center gap-2">
-          <Sparkles size={15} className="text-[hsl(var(--clr-primary))]" /> Editor's Picks
-        </h2>
-        <div className="flex flex-wrap gap-2">
-          {EDITOR_PICKS.map(pick => (
-            <button key={pick} className="tag active">{pick}</button>
-          ))}
+      {/* Editor's Picks — Live from article feed */}
+      {articles.length > 0 && (
+        <div className="mb-8">
+          <h2 className="font-bold text-[hsl(var(--text-primary))] mb-3 flex items-center gap-2">
+            <Sparkles size={15} className="text-[hsl(var(--clr-primary))]" /> Editor's Picks
+          </h2>
+          <div className="flex flex-wrap gap-2">
+            {articles.slice(0, 5).map(article => (
+              <button
+                key={article.id}
+                className="tag active"
+                onClick={() => { setSearchQ(article.title); handleSearch(article.title); }}
+              >
+                {article.title.length > 50 ? article.title.substring(0, 50) + '...' : article.title}
+              </button>
+            ))}
+          </div>
         </div>
-      </div>
+      )}
 
       {/* Categories Grid */}
       <div className="mb-8">
@@ -117,8 +126,7 @@ export default function Explore() {
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
           {CATEGORIES_GRID.map(cat => {
-            const count = articles.filter(a => a.category.toLowerCase().includes(cat.name.split(' ')[0].toLowerCase())).length;
-            const displayCount = count > 0 ? count : Math.floor(Math.random() * 20) + 5; // Smarter fallback
+            const displayCount = articles.filter(a => a.category.toLowerCase().includes(cat.name.split(' ')[0].toLowerCase())).length;
 
             return (
               <button

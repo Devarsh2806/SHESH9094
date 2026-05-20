@@ -185,7 +185,7 @@ const TrendingLocal: React.FC = () => {
                       {article.source && (
                         <span className="text-[10px] text-slate-500 flex items-center gap-1">
                           <Newspaper size={9} />
-                          {article.source}
+                          {typeof article.source === 'string' ? article.source : (article.source as {name?: string})?.name || ''}
                         </span>
                       )}
                     </div>

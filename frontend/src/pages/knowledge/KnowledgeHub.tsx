@@ -1,11 +1,25 @@
-import React, { Suspense } from 'react';
+import React, { Suspense, useState, useEffect } from 'react';
 import { Network, Cpu, Database, ChevronRight } from 'lucide-react';
+import { api } from '../../api/client';
 
 // ── PERFORMANCE FIX: Three.js is 1.3 MB — lazy-load so it only downloads
 // when the user navigates to KnowledgeHub, not on app startup.
 const KnowledgeGraph3D = React.lazy(() => import('../../components/KnowledgeGraph3D'));
 
+interface MatrixStats {
+  nodes: number;
+  links: number;
+}
+
 const KnowledgeHub: React.FC = () => {
+  const [matrixStats, setMatrixStats] = useState<MatrixStats | null>(null);
+
+  useEffect(() => {
+    api.intelligence.getMatrix()
+      .then(data => setMatrixStats({ nodes: data.nodes.length, links: data.links.length }))
+      .catch(() => setMatrixStats(null));
+  }, []);
+
   return (
     <div className="container mx-auto px-6 py-12 max-w-7xl">
       <header className="mb-12">
@@ -55,15 +69,15 @@ const KnowledgeHub: React.FC = () => {
             <div className="space-y-4">
               <div className="flex justify-between items-center text-xs">
                 <span className="text-slate-400">Active Nodes</span>
-                <span className="text-white font-mono">15,482</span>
+                <span className="text-white font-mono">{matrixStats ? matrixStats.nodes.toLocaleString() : '—'}</span>
               </div>
               <div className="flex justify-between items-center text-xs">
                 <span className="text-slate-400">Semantic Links</span>
-                <span className="text-white font-mono">142,091</span>
+                <span className="text-white font-mono">{matrixStats ? matrixStats.links.toLocaleString() : '—'}</span>
               </div>
               <div className="flex justify-between items-center text-xs">
                 <span className="text-slate-400">Intelligence Depth</span>
-                <span className="text-white font-mono">Level 4</span>
+                <span className="text-white font-mono">Live</span>
               </div>
             </div>
           </div>

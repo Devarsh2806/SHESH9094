@@ -6,7 +6,8 @@ from typing import List, Optional, Dict, Any
 from datetime import datetime, timezone
 
 from app.core.database import get_db
-from app.api.deps import get_current_user
+from app.api.deps import get_current_user, get_optional_user
+from app.models import User, ActivityLog
 from app.models.article import Article, Category
 from app.schemas.article_schema import Article as ArticleSchema
 from app.services.ai_service import generate_unified_news_intelligence
@@ -144,7 +145,11 @@ async def get_article_detail(article_id: int, db: AsyncSession = Depends(get_db)
 
 
 @router.get("/search", response_model=Dict[str, List[ArticleSchema]], summary="Semantic Intelligence Search")
-async def search_intelligence(q: str = Query(...), db: AsyncSession = Depends(get_db)):
+async def search_intelligence(
+    q: str = Query(...),
+    db: AsyncSession = Depends(get_db),
+    current_user: Optional[User] = Depends(get_optional_user),
+):
     """Advanced Search: Find relevant articles in the matrix."""
     search_query = f"%{q}%"
     result = await db.execute(
@@ -157,6 +162,13 @@ async def search_intelligence(q: str = Query(...), db: AsyncSession = Depends(ge
         .limit(20)
     )
     articles = result.scalars().all()
+
+    if current_user is not None:
+        safe_q = q.replace("|", "/")[:25]
+        action = f"SEARCH:{safe_q}|{len(articles)}"[:50]
+        db.add(ActivityLog(user_id=current_user.id, action_type=action))
+        await db.commit()
+
     return {"articles": articles}
 
 

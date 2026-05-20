@@ -5,6 +5,14 @@ import toast from 'react-hot-toast';
 // In production: VITE_API_BASE_URL must be set to the Railway/Render URL.
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api';
 
+/** WebSocket origin (FastAPI on :8000 in local dev). Override with VITE_WS_URL if needed. */
+export const getWsBaseUrl = (): string => {
+  const explicit = import.meta.env.VITE_WS_URL as string | undefined;
+  if (explicit) return explicit.replace(/\/$/, '');
+  const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+  return `${protocol}//${window.location.hostname}:8000`;
+};
+
 export const getMediaURL = (path: string) => {
   if (path.startsWith('http')) return path;
   const base = API_BASE_URL.replace('/api', '');
@@ -81,14 +89,25 @@ export const api = {
       apiClient.get<TodaySpecial>('/news/today-special').then(r => r.data),
     search: (q: string) =>
       apiClient.get<{ articles: Article[] }>('/news/search', { params: { q } }).then(r => r.data),
+    getArticle: (id: number) =>
+      apiClient.get<Article>(`/news/article/${id}`).then(r => r.data),
   },
 
   workspace: {
     bookmarks: {
+      // Backend returns List[{id, article_id, user_id, collection_id}] — normalize to {articles:[]}
       list: () =>
-        apiClient.get<{ articles: Article[] }>('/workspace/bookmarks/').then(r => r.data),
+        apiClient.get<{id:number;article_id:number}[]>('/workspace/bookmarks/').then(r => ({
+          articles: r.data.map(b => ({ id: b.article_id } as Article))
+        })),
       toggle: (articleId: number) =>
-        apiClient.post('/workspace/bookmarks/', { article_id: articleId }).then(r => r.data),
+        apiClient.post('/workspace/bookmarks/', { article_id: articleId })
+          .then(r => r.data)
+          .catch(err => {
+            // 400 means already bookmarked — treat as success (toggle = unbookmark)
+            if (err.response?.status === 400) return { toggled: true };
+            throw err;
+          }),
     },
     notes: {
       list: (articleId?: number) =>
@@ -121,7 +140,7 @@ export const api = {
 
   ai: {
     summarize: (articleId: number, level: string = 'balanced') =>
-      apiClient.post('/ai/summarize', { article_id: articleId, detail_level: level }).then(r => r.data),
+      apiClient.post('/ai/summarize/', { article_id: articleId, detail_level: level }).then(r => r.data),
     translate: (text: string, lang: string) =>
       apiClient.post('/ai/translate', { text, target_language: lang }).then(r => r.data),
     ocr: (formData: FormData) =>
@@ -191,6 +210,17 @@ export const api = {
   media: {
     generateBriefing: (text: string) =>
       apiClient.post<{ audio_url: string }>('/media/briefing', { text }).then(r => r.data),
+  },
+
+  teacher: {
+    getLessons: () =>
+      apiClient.get<{ lessons: unknown[]; total: number }>('/teacher/lessons').then(r => r.data),
+    getQuizzes: () =>
+      apiClient.get<{ quizzes: unknown[]; total: number }>('/teacher/quizzes').then(r => r.data),
+    getResources: () =>
+      apiClient.get<{ resources: unknown[]; total: number }>('/teacher/resources').then(r => r.data),
+    getStats: () =>
+      apiClient.get<{ lesson_templates: number; quiz_bank_size: number; free_resources: number; live_articles: number }>('/teacher/stats').then(r => r.data),
   },
 
   payments: {

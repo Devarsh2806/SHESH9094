@@ -13,6 +13,7 @@ export default defineConfig({
       '/api': {
         target: 'http://localhost:8000',
         changeOrigin: true,
+        ws: true,
         // Do NOT rewrite — keep /api prefix so FastAPI can match routes.
       },
       '/audio': {

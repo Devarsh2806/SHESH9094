@@ -191,7 +191,7 @@ export default function Dashboard() {
                 {articles.slice(0, 5).map((art, i) => (
                   <div
                     key={art.id}
-                    onClick={() => navigate(`/articles/${art.id}`)}
+                    onClick={() => navigate(`/article/${art.id}`)}
                     className="flex items-start gap-3 p-2 rounded-xl hover:bg-[hsl(var(--bg-elevated))] cursor-pointer transition-colors group"
                   >
                     <span className="text-[hsl(var(--text-muted))] text-xs font-mono shrink-0 mt-0.5">{(i + 1).toString().padStart(2, '0')}</span>

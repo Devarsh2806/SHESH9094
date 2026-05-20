@@ -19,13 +19,14 @@ async def get_user_stats(current_user: User = Depends(get_current_user), db: Asy
     events = result.scalars().all()
     
     # 2. Calculate stats
-    total_time = sum(e.duration_seconds for e in events) // 60
-    read_today = len([e for e in events if e.created_at.date() == datetime.utcnow().date()])
+    total_time = sum((e.duration_seconds or 0) for e in events) // 60
+    read_today = len([e for e in events if e.created_at and e.created_at.date() == datetime.utcnow().date()])
     
     # 3. Derive mastery/readiness (Simplified intelligence logic)
     topic_mastery = {}
     for e in events:
-        topic_mastery[e.category] = topic_mastery.get(e.category, 0) + 1
+        cat = e.category or 'General'
+        topic_mastery[cat] = topic_mastery.get(cat, 0) + 1
     
     return {
         "streak": current_user.current_streak or 0,
@@ -61,8 +62,7 @@ async def get_system_vitals(db: AsyncSession = Depends(get_db)):
     return {
         "status": "OPERATIONAL",
         "intelligence_nodes": art_count,
-        "uptime": "99.99%",
-        "version": "3.0.0-Diamond"
+        "version": "3.0.0-Diamond",
     }
 
 @router.post("/log")

@@ -248,7 +248,7 @@ export default function Sports() {
                         </div>
                         <div className="flex-1">
                           <div className="flex items-center gap-2 mb-2 flex-wrap">
-                            <span className="badge badge-warning text-[9px]">{article.source || 'Sports'}</span>
+                            <span className="badge badge-warning text-[9px]">{typeof article.source === 'string' ? article.source : (article.source as {name?:string})?.name || 'Sports'}</span>
                             <span className="badge badge-muted text-[9px]">{article.category || 'Sports'}</span>
                             <span className="text-[10px] text-[hsl(var(--text-muted))]">
                               {(() => {

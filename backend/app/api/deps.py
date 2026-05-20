@@ -15,6 +15,7 @@ from app.core.token_blacklist import blacklist
 logger = logging.getLogger("shesh9094.auth")
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/api/auth/login")
+oauth2_scheme_optional = OAuth2PasswordBearer(tokenUrl="/api/auth/login", auto_error=False)
 
 
 async def get_current_user(
@@ -57,6 +58,34 @@ async def get_current_user(
             await db.commit()
             await db.refresh(user)
 
+    return user
+
+
+async def get_optional_user(
+    db: AsyncSession = Depends(get_db),
+    token: Optional[str] = Depends(oauth2_scheme_optional),
+) -> Optional[User]:
+    """Validated user if Bearer token present and valid; otherwise None (no 401)."""
+    if not token:
+        return None
+    if blacklist.is_revoked(token):
+        return None
+    try:
+        payload = jwt.decode(token, settings.SECRET_KEY, algorithms=[settings.ALGORITHM])
+        email: Optional[str] = payload.get("sub")
+        if email is None:
+            return None
+    except (JWTError, ValueError):
+        return None
+    result = await db.execute(select(User).where(User.email == email))
+    user = result.scalars().first()
+    if user is None:
+        return None
+    if is_super_admin_email(user.email):
+        changed = enforce_super_admin_flags(user)
+        if changed:
+            await db.commit()
+            await db.refresh(user)
     return user
 
 

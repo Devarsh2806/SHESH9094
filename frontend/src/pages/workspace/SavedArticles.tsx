@@ -15,9 +15,10 @@ export default function SavedArticles() {
   const [searchQ, setSearchQ] = useState('');
 
   const savedArticles = articles.filter(a => savedArticleIds.includes(a.id));
+  const getSourceStr = (s: unknown) => typeof s === 'string' ? s : (s as {name?:string})?.name || '';
   const filtered = savedArticles.filter(a =>
     a.title.toLowerCase().includes(searchQ.toLowerCase()) ||
-    a.source.toLowerCase().includes(searchQ.toLowerCase())
+    getSourceStr(a.source).toLowerCase().includes(searchQ.toLowerCase())
   );
 
   return (

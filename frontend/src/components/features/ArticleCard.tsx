@@ -10,14 +10,25 @@ interface ArticleCardProps {
   variant?: 'default' | 'compact' | 'featured';
 }
 
+// Safely extract source name — DB returns source as object {name, url, id}, RSS returns string
+function getSourceName(source: unknown): string {
+  if (!source) return 'Unknown';
+  if (typeof source === 'string') return source;
+  if (typeof source === 'object' && source !== null) {
+    const s = source as Record<string, unknown>;
+    return (s.name as string) || (s.source_name as string) || 'Unknown';
+  }
+  return 'Unknown';
+}
+
 // Safely normalize an article from either DB format or live RSS format
 function normalizeArticle(article: Article) {
   return {
     id: article.id ?? 0,
     title: article.title ?? 'Untitled',
     // Field name compatibility: DB uses camelCase, RSS returns snake_case
-    category: article.category ?? article.categories?.[0]?.name ?? 'General',
-    source: article.source ?? 'Unknown',
+    category: article.category ?? (article.categories as {name:string}[])?.[0]?.name ?? 'General',
+    source: getSourceName(article.source ?? (article as unknown as Record<string, unknown>).source_name),
     summary: article.summary ?? article.ai_summary ?? article.smart_summary ?? '',
     publishedAt: article.publishedAt ?? article.published_at ?? new Date().toISOString(),
     credibilityScore: article.credibilityScore ?? article.credibility ?? 70,

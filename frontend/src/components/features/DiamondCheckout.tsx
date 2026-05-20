@@ -22,10 +22,7 @@ export default function DiamondCheckout({ isOpen, onClose, amount }: CheckoutMod
       // 1. Initiate Diamond Checkout session on Backend
       const { data: session } = await apiClient.post('/payments/checkout');
 
-      // 2. Mock network latency for "Secure Transaction"
-      await new Promise(r => setTimeout(r, 2000));
-
-      // 3. Verify Payment and Upgrade Profile
+      // 2. Verify Payment and Upgrade Profile
       const { data: result } = await apiClient.post(`/payments/verify?session_id=${session.session_id}`);
 
       if (result.status === 'success') {
@@ -81,7 +78,7 @@ export default function DiamondCheckout({ isOpen, onClose, amount }: CheckoutMod
 
               <div className="space-y-4 mb-8">
                 <div>
-                  <label className="block text-[10px] font-bold uppercase tracking-widest text-[hsl(var(--text-muted))] mb-2 ml-1">Card Network (Mock Mode)</label>
+                  <label className="block text-[10px] font-bold uppercase tracking-widest text-[hsl(var(--text-muted))] mb-2 ml-1">Test card (Stripe sandbox)</label>
                   <div className="relative">
                     <CreditCard className="absolute left-4 top-1/2 -translate-y-1/2 text-[hsl(var(--text-muted))]" size={16} />
                     <input

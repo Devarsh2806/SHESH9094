@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { useSelector } from 'react-redux';
 import type { RootState } from '../store';
-import { api } from '../api/client';
+import { api, getWsBaseUrl } from '../api/client';
 import type { Article } from '../types';
 
 export const useSocket = (userId?: number) => {
@@ -13,16 +13,17 @@ export const useSocket = (userId?: number) => {
   useEffect(() => {
     if (!userId) return;
 
-    const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-    const host = window.location.hostname;
-    const wsUrl = `${protocol}//${host}:8000/ws/${userId}`;
+    const wsUrl = `${getWsBaseUrl()}/api/sockets/ws`;
 
     const ws = new WebSocket(wsUrl);
 
     ws.onopen = () => { setConnected(true); };
     ws.onmessage = (event) => {
-      try { setLastMessage(JSON.parse(event.data)); }
-      catch { /* malformed frame — ignore */ }
+      try {
+        setLastMessage(JSON.parse(event.data));
+      } catch {
+        setLastMessage({ raw: event.data });
+      }
     };
     ws.onclose = () => {
       setConnected(false);

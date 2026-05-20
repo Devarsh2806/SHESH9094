@@ -12,36 +12,6 @@ const CURRENT_DATE = new Date().toLocaleDateString('en-IN', {
   weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
 });
 
-const MARKET_INDICES: Record<string, { name: string; symbol: string; price: number; change: number; percent: number; description: string }[]> = {
-  IN: [
-    { name: 'SENSEX', symbol: 'BSESN', price: 73500.45, change: 120.30, percent: 0.16, description: 'Bombay Stock Exchange — India\'s premier stock market index' },
-    { name: 'NIFTY 50', symbol: 'NIFTY50', price: 22350.10, change: 45.20, percent: 0.20, description: 'National Stock Exchange — 50 largest Indian companies' },
-    { name: 'BANK NIFTY', symbol: 'BANKNIFTY', price: 47800.50, change: -110.15, percent: -0.23, description: 'Most liquid Indian banking stocks' },
-    { name: 'NIFTY IT', symbol: 'NIFTYIT', price: 35200.75, change: 215.40, percent: 0.61, description: 'Indian IT sector performance' },
-  ],
-  US: [
-    { name: 'DOW JONES', symbol: 'DJI', price: 39150.20, change: -80.50, percent: -0.21, description: 'America\'s oldest stock market indicator — 30 blue-chip companies' },
-    { name: 'S&P 500', symbol: 'SPX', price: 5200.15, change: 12.40, percent: 0.24, description: '500 largest US public companies by market cap' },
-    { name: 'NASDAQ', symbol: 'IXIC', price: 16300.45, change: 55.70, percent: 0.34, description: 'Technology-heavy US stock exchange' },
-    { name: 'RUSSELL 2000', symbol: 'RUT', price: 2050.10, change: -5.20, percent: -0.25, description: 'US small-cap stock performance indicator' },
-  ],
-  GB: [
-    { name: 'FTSE 100', symbol: 'FTSE', price: 7950.40, change: 15.20, percent: 0.19, description: '100 largest companies on the London Stock Exchange' },
-    { name: 'FTSE 250', symbol: 'FTSE250', price: 19800.15, change: -30.45, percent: -0.15, description: 'UK mid-cap companies index' },
-  ],
-  JP: [
-    { name: 'NIKKEI 225', symbol: 'N225', price: 39500.50, change: 420.30, percent: 1.08, description: 'Japan\'s leading stock index — 225 prime companies' },
-    { name: 'TOPIX', symbol: 'TOPIX', price: 2700.15, change: 15.40, percent: 0.57, description: 'All First Section stocks on Tokyo Stock Exchange' },
-  ],
-  DE: [
-    { name: 'DAX 40', symbol: 'GDAXI', price: 18350.20, change: -45.70, percent: -0.25, description: 'Germany\'s 40 largest blue-chip companies' },
-  ],
-  CN: [
-    { name: 'SSE COMPOSITE', symbol: 'SSEC', price: 3050.45, change: 12.30, percent: 0.40, description: 'Shanghai Stock Exchange Composite Index' },
-    { name: 'HANG SENG', symbol: 'HSI', price: 16800.20, change: -95.50, percent: -0.57, description: 'Hong Kong\'s 50 largest companies' },
-  ],
-};
-
 const SECTORS = ['All', 'Banking', 'IT', 'Pharma', 'Auto', 'Energy', 'Metals', 'FMCG', 'Infra', 'Telecom'];
 
 
@@ -56,7 +26,6 @@ export default function ShareMarket() {
   const [activeSector, setActiveSector] = useState('All');
   const [lastRefresh, setLastRefresh] = useState(new Date());
 
-  const countryIndices = MARKET_INDICES[activeCountry] || MARKET_INDICES['US'];
 
   const [marketError, setMarketError] = useState<string | null>(null);
 
@@ -80,8 +49,8 @@ export default function ShareMarket() {
 
   useEffect(() => { loadMarketData(); }, [loadMarketData]);
 
-
-  const availableCountries = Object.keys(MARKET_INDICES);
+  // Derive available countries from live index symbols
+  const availableCountries = ['IN', 'US', 'GB', 'JP', 'DE', 'CN'];
 
   return (
     <AppLayout>
@@ -120,7 +89,16 @@ export default function ShareMarket() {
 
         {/* Market Indices Grid */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-          {(indices.length > 0 ? indices : countryIndices).map((idx) => {
+          {loadingIndices ? (
+            [...Array(4)].map((_, i) => (
+              <div key={i} className="glass-card p-4 animate-pulse">
+                <div className="h-3 bg-[hsl(var(--bg-elevated))] rounded w-1/2 mb-2" />
+                <div className="h-5 bg-[hsl(var(--bg-elevated))] rounded w-3/4 mb-3" />
+                <div className="h-8 bg-[hsl(var(--bg-elevated))] rounded w-full mb-2" />
+                <div className="h-3 bg-[hsl(var(--bg-elevated))] rounded w-1/2" />
+              </div>
+            ))
+          ) : indices.length > 0 ? indices.map((idx) => {
             const percent = idx.percent ?? 0;
             const price = idx.price ?? 0;
             const isUp = percent >= 0;
@@ -147,8 +125,15 @@ export default function ShareMarket() {
                 <p className="text-[10px] text-[hsl(var(--text-muted))] mt-1 line-clamp-1">{idx.description || 'Market Performance'}</p>
               </div>
             );
-          })}
+          }) : (
+            <div className="col-span-4 glass-card p-8 text-center">
+              <BarChart2 size={24} className="mx-auto text-[hsl(var(--text-muted))] mb-3" />
+              <p className="text-sm text-[hsl(var(--text-muted))]">Unable to load market indices. Please refresh.</p>
+              <button onClick={loadMarketData} className="mt-3 btn-primary text-xs py-2 px-4">Retry</button>
+            </div>
+          )}
         </div>
+
 
         {/* Market Mood Indicator */}
         <div className="glass-card p-5 mb-8 flex flex-col md:flex-row items-center gap-6">
@@ -222,7 +207,7 @@ export default function ShareMarket() {
                   <div className="flex items-start justify-between gap-4">
                     <div className="flex-1">
                       <div className="flex items-center gap-2 mb-2">
-                        <span className="badge badge-muted text-[9px]">{article.source || 'Market News'}</span>
+                        <span className="badge badge-muted text-[9px]">{typeof article.source === 'string' ? article.source : (article.source as { name?: string })?.name || 'Market News'}</span>
                         <span className="badge badge-primary text-[9px]">{article.category || 'Markets'}</span>
                         <span className="text-[10px] text-[hsl(var(--text-muted))]">
                           Real-time
@@ -232,14 +217,12 @@ export default function ShareMarket() {
                       <p className="text-xs text-[hsl(var(--text-secondary))] line-clamp-2">{article.summary}</p>
                     </div>
                     <div className="shrink-0">
-                      <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${
-                        (article.credibility ?? 0) >= 85 ? 'bg-emerald-500/10' :
-                        (article.credibility ?? 0) >= 70 ? 'bg-yellow-500/10' : 'bg-red-500/10'
-                      }`}>
-                        <span className={`text-sm font-black ${
-                          (article.credibility ?? 0) >= 85 ? 'text-emerald-400' :
-                          (article.credibility ?? 0) >= 70 ? 'text-yellow-400' : 'text-red-400'
-                        }`}>{article.credibility ?? '–'}</span>
+                      <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${(article.credibility ?? 0) >= 85 ? 'bg-emerald-500/10' :
+                          (article.credibility ?? 0) >= 70 ? 'bg-yellow-500/10' : 'bg-red-500/10'
+                        }`}>
+                        <span className={`text-sm font-black ${(article.credibility ?? 0) >= 85 ? 'text-emerald-400' :
+                            (article.credibility ?? 0) >= 70 ? 'text-yellow-400' : 'text-red-400'
+                          }`}>{article.credibility ?? '–'}</span>
                       </div>
                       <p className="text-[9px] text-center text-[hsl(var(--text-muted))] mt-1">Trust Score</p>
                     </div>

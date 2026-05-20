@@ -1,6 +1,7 @@
 import { useEffect, useState, useRef } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { Send, Users, ShieldAlert, Sparkles } from 'lucide-react';
+import { getWsBaseUrl } from '../../api/client';
 
 export default function StudyGroup() {
     const { id } = useParams();
@@ -14,8 +15,10 @@ export default function StudyGroup() {
 
     useEffect(() => {
         // Construct realtime WebSocket bridge to FastAPI backend (dynamic origin)
-        const wsProtocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-        ws.current = new WebSocket(`${wsProtocol}//${window.location.hostname}:8000/api/ws/chat/${id}/${userName}`);
+        const base = getWsBaseUrl();
+        ws.current = new WebSocket(
+          `${base}/api/ws/chat/${encodeURIComponent(String(id))}/${encodeURIComponent(userName)}`
+        );
 
         ws.current.onmessage = (event) => {
             const data = JSON.parse(event.data);

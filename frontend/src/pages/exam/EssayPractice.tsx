@@ -48,11 +48,7 @@ const EssayPractice: React.FC = () => {
       })
       .catch(err => {
         console.error('Failed to load essay topics:', err);
-        // Fallback topics
-        setTopics([
-          { id: 1, title: 'Technology & Ethics', prompt: '"Artificial Intelligence is both a promise and a peril for developing nations." Critically examine.', type: 'Philosophical', difficulty: 'Hard' },
-          { id: 2, title: 'Public Policy', prompt: '"Good governance is the art of balancing conflicting interests." Analyze with reference to Indian context.', type: 'Policy', difficulty: 'Medium' },
-        ]);
+        setTopics([]);
         setLoading(false);
       });
   }, []);
@@ -135,7 +131,7 @@ const EssayPractice: React.FC = () => {
                 <div className="col-span-2 flex items-center justify-center py-12">
                   <Loader2 className="w-8 h-8 animate-spin text-[hsl(var(--clr-primary))]" />
                 </div>
-              ) : (
+              ) : topics.length > 0 ? (
                 topics.map(t => (
                 <div key={t.id} onClick={() => setSelected(t.id)} className="surface-card p-5 cursor-pointer hover:border-[hsl(var(--clr-primary)/0.4)] transition-all group">
                   <div className="flex items-center gap-2 mb-3">
@@ -149,6 +145,12 @@ const EssayPractice: React.FC = () => {
                   </button>
                 </div>
               ))
+              ) : (
+                <div className="col-span-2 glass-card p-8 text-center">
+                  <p className="text-sm text-[hsl(var(--text-muted))]">
+                    Essay topics are loading from the backend. Please ensure the exam module is configured.
+                  </p>
+                </div>
               )}
             </div>
           </>
