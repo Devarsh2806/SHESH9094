@@ -72,3 +72,11 @@ backend/app/core/token_blacklist.json
 # ----- Misc -----
 *.bak
 *.tmp
+
+.env
+*.env
+SECURITY_REPORT.md
+SECRET_FORENSICS.md
+PHASE9A_EXPLOIT_REPORT.md
+AUTH_WAR_REPORT.md
+DEPENDENCY_WAR_REPORT.md
