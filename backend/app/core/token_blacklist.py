@@ -34,23 +34,42 @@ logger = logging.getLogger("shesh9094.token_blacklist")
 _CLEANUP_INTERVAL = 300  # Run cleanup every 5 minutes
 
 # ── Persistence file — survives server restarts ────────────────────────────────
+_DEFAULT_PERSIST_PATH = (
+    Path(__file__).resolve().parents[3]
+    / "storage"
+    / "token_blacklist.json"
+)
+
+_TEST_PERSIST_PATH = (
+    Path(__file__).resolve().parents[3]
+    / "storage"
+    / "test_token_blacklist.json"
+)
+
 _PERSIST_PATH = Path(
     os.environ.get(
         "BLACKLIST_PERSISTENCE_FILE",
-        Path(__file__).resolve().parents[3] / "storage" / "token_blacklist.json",
+        str(_TEST_PERSIST_PATH if os.environ.get("TESTING") == "1"
+            else _DEFAULT_PERSIST_PATH),
     )
 )
 
 
 def _load_persisted() -> dict[str, float]:
-    """Load non-expired entries from the persistence file at startup."""
+    """Load non-expired entries from persistence in production only."""
+    if os.environ.get("TESTING") == "1":
+        return {}
+
     try:
         _PERSIST_PATH.parent.mkdir(parents=True, exist_ok=True)
         if _PERSIST_PATH.exists():
             raw = json.loads(_PERSIST_PATH.read_text(encoding="utf-8"))
             now = time.time()
-            # Filter out already-expired entries on load
-            valid = {h: exp for h, exp in raw.items() if isinstance(exp, (int, float)) and exp > now}
+            valid = {
+                h: exp
+                for h, exp in raw.items()
+                if isinstance(exp, (int, float)) and exp > now
+            }
             if valid:
                 logger.info(
                     "blacklist_loaded",
@@ -58,19 +77,37 @@ def _load_persisted() -> dict[str, float]:
                 )
             return valid
     except Exception as exc:
-        logger.warning("blacklist_load_failed", extra={"event": "blacklist_load_failed", "error": str(exc)})
+        logger.warning(
+            "blacklist_load_failed",
+            extra={
+                "event": "blacklist_load_failed",
+                "error": str(exc),
+            },
+        )
     return {}
 
 
 def _flush_to_disk(store: dict[str, float]) -> None:
-    """Write current valid entries to disk. Called on revoke and cleanup."""
+    """Persist revoked tokens in production; never write during tests."""
+    if os.environ.get("TESTING") == "1":
+        return
+
     try:
         _PERSIST_PATH.parent.mkdir(parents=True, exist_ok=True)
         now = time.time()
         valid = {h: exp for h, exp in store.items() if exp > now}
-        _PERSIST_PATH.write_text(json.dumps(valid), encoding="utf-8")
+        _PERSIST_PATH.write_text(
+            json.dumps(valid),
+            encoding="utf-8",
+        )
     except Exception as exc:
-        logger.warning("blacklist_flush_failed", extra={"event": "blacklist_flush_failed", "error": str(exc)})
+        logger.warning(
+            "blacklist_flush_failed",
+            extra={
+                "event": "blacklist_flush_failed",
+                "error": str(exc),
+            },
+        )
 
 
 class TokenBlacklist:

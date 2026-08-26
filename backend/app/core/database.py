@@ -1,56 +1,179 @@
 import logging
-from urllib.parse import urlparse
-
-from fastapi import Request
+from urllib.parse import urlparse, parse_qsl, urlencode, urlunparse
 
 import sqlalchemy
-from sqlalchemy.ext.asyncio import create_async_engine, AsyncSession, async_sessionmaker
+from fastapi import Request
+from sqlalchemy.ext.asyncio import (
+    create_async_engine,
+    AsyncSession,
+    async_sessionmaker,
+)
 from sqlalchemy.orm import declarative_base
+
 from app.core.config import settings
+
 
 logger = logging.getLogger(__name__)
 
-# ── SUPABASE POSTGRESQL — Production Engine ──
-# URL scheme is already validated and normalised to postgresql+asyncpg:// by config.py
+
+# ============================================================
+# SHESH9094 — NEON POSTGRESQL DATABASE ENGINE
+# ============================================================
+#
+# Production database:
+#   Neon PostgreSQL
+#
+# Driver:
+#   SQLAlchemy Async + asyncpg
+#
+# Database flow:
+#
+#   FastAPI
+#       ↓
+#   SQLAlchemy Async
+#       ↓
+#   asyncpg
+#       ↓
+#   Neon PostgreSQL
+#
+# Neon is the production PostgreSQL provider.
+# Local PostgreSQL is reserved for optional development use.
+# SQLite is not used by this production database module.
+# ============================================================
+
+
 DATABASE_URL = settings.DATABASE_URL
 
 
-def _asyncpg_use_ssl(database_url: str) -> bool:
-    """TLS for cloud (Supabase, RDS, etc.); off for local/docker Postgres without SSL."""
-    try:
-        parsed = urlparse(
-            database_url.replace("postgresql+asyncpg://", "http://", 1)
-        )
-    except Exception:
-        return True
-    host = (parsed.hostname or "").lower()
-    if host in ("localhost", "127.0.0.1", "::1", "shesh9094-db"):
-        return False
-    return True
+# ============================================================
+# REMOVE sslmode FROM URL
+# ============================================================
+#
+# asyncpg expects SSL configuration through connect_args.
+#
+# Neon connection strings commonly contain:
+#
+#   ?sslmode=require
+#
+# SQLAlchemy/asyncpg can receive that parameter incorrectly,
+# producing:
+#
+#   TypeError: connect() got an unexpected keyword argument
+#   'sslmode'
+#
+# Therefore we remove sslmode from the URL and explicitly
+# enable TLS below.
+# ============================================================
 
-# ── Debug: confirm actual DB host (credentials masked) ──
-_host = DATABASE_URL.split("@")[-1] if "@" in DATABASE_URL else DATABASE_URL
-logger.info("🔌 Connecting to PostgreSQL | driver: asyncpg | host: %s", _host)
-logger.debug("🔌 Full DATABASE_URL scheme prefix: %s", DATABASE_URL[:30])
+_parsed_url = urlparse(DATABASE_URL)
 
-# Guard: this should never trigger because config.py validates on startup,
-# but kept as a belt-and-suspenders check.
-assert "asyncpg" in DATABASE_URL, (
-    f"DATABASE_URL must use the asyncpg driver. Got: {DATABASE_URL[:40]}"
+_clean_query = [
+    (key, value)
+    for key, value in parse_qsl(
+        _parsed_url.query,
+        keep_blank_values=True,
+    )
+    if key.lower() != "sslmode"
+]
+
+DATABASE_URL = urlunparse(
+    _parsed_url._replace(
+        query=urlencode(_clean_query)
+    )
 )
-assert "sqlite" not in DATABASE_URL.lower(), "SQLite is not allowed in this project."
 
-# ── Production pool settings tuned for Supabase free-tier (20-connection cap) ──
-#   pool_size=5           — persistent warm connections
-#   max_overflow=10       — burst headroom, returned immediately after use
-#   pool_recycle=1800     — recycle every 30 min before Supabase idle-timeout kills them
-#   pool_timeout=3        — fail fast (3s) so tests don't hang on offline Supabase
-#   connect_timeout=3     — asyncpg TCP handshake timeout
-_connect_args = {"timeout": 3}
-if _asyncpg_use_ssl(DATABASE_URL):
-    _connect_args["ssl"] = True
-else:
-    _connect_args["ssl"] = False
+
+# ============================================================
+# VERIFY NEON HOST
+# ============================================================
+
+_parsed_database_url = urlparse(DATABASE_URL)
+
+_database_host = (
+    _parsed_database_url.hostname or ""
+).lower()
+
+if ".neon.tech" not in _database_host:
+    raise RuntimeError(
+        "SHESH9094 database configuration error: "
+        "DATABASE_URL does not point to a Neon PostgreSQL host."
+    )
+
+
+# ============================================================
+# DATABASE CONNECTION LOGGING
+# ============================================================
+#
+# Credentials are NEVER logged.
+# ============================================================
+
+_host_for_log = (
+    DATABASE_URL.split("@", 1)[-1]
+    if "@" in DATABASE_URL
+    else DATABASE_URL
+)
+
+logger.info(
+    "Database engine configured | provider=Neon PostgreSQL | "
+    "driver=asyncpg | target=%s",
+    _host_for_log,
+)
+
+
+# ============================================================
+# SAFETY GUARDS
+# ============================================================
+
+assert DATABASE_URL.startswith(
+    "postgresql+asyncpg://"
+), (
+    "DATABASE_URL must use the asyncpg driver. "
+    f"Got: {DATABASE_URL[:40]}"
+)
+
+assert "sqlite" not in DATABASE_URL.lower(), (
+    "SQLite is not allowed in the production database engine."
+)
+
+
+# ============================================================
+# ASYNCPG / NEON CONNECTION SETTINGS
+# ============================================================
+#
+# Neon requires TLS.
+#
+# timeout:
+#   TCP connection timeout.
+#
+# ssl=True:
+#   Explicit TLS connection.
+# ============================================================
+
+_connect_args = {
+    "timeout": 5,
+    "ssl": True,
+}
+
+
+# ============================================================
+# SQLALCHEMY ASYNC ENGINE
+# ============================================================
+#
+# pool_size:
+#   Number of persistent connections.
+#
+# max_overflow:
+#   Temporary additional connections during bursts.
+#
+# pool_recycle:
+#   Recycle connections periodically.
+#
+# pool_timeout:
+#   Maximum time waiting for a pool connection.
+#
+# pool_pre_ping:
+#   Detect stale connections before use.
+# ============================================================
 
 engine = create_async_engine(
     DATABASE_URL,
@@ -58,56 +181,108 @@ engine = create_async_engine(
     pool_size=5,
     max_overflow=10,
     pool_recycle=1800,
-    pool_timeout=3,           # CHANGED from 30→3: fast-fail for test environments
+    pool_timeout=5,
     pool_pre_ping=True,
     connect_args=_connect_args,
 )
 
+
+# ============================================================
+# ASYNC SESSION FACTORY
+# ============================================================
+
 async_session_maker = async_sessionmaker(
-    engine, expire_on_commit=False, class_=AsyncSession
+    engine,
+    expire_on_commit=False,
+    class_=AsyncSession,
 )
+
+
+# ============================================================
+# SQLALCHEMY DECLARATIVE BASE
+# ============================================================
 
 Base = declarative_base()
 
 
+# ============================================================
+# FASTAPI DATABASE DEPENDENCY
+# ============================================================
+
 async def get_db(request: "Request"):
     """
-    FastAPI dependency — yields an async DB session, auto-closes on exit.
+    Provide an async SQLAlchemy session.
 
-    Degraded-mode guard: if app.state.db_healthy is False (set by lifespan
-    when the DB probe failed at startup), raise HTTP 503 immediately instead
-    of letting asyncpg throw a raw connection error that becomes a 500.
+    If the startup database health check failed, return HTTP 503
+    instead of allowing a raw database exception to become HTTP 500.
     """
-    from fastapi import HTTPException as _HTTPException
-    db_healthy = getattr(getattr(request.app, "state", None), "db_healthy", True)
+
+    from fastapi import HTTPException
+
+    db_healthy = getattr(
+        getattr(request.app, "state", None),
+        "db_healthy",
+        True,
+    )
+
     if not db_healthy:
-        raise _HTTPException(
+        raise HTTPException(
             status_code=503,
             detail={
                 "error": "Database unavailable",
                 "message": (
-                    "The database is currently unreachable. "
-                    "Auth and article endpoints require DB. "
-                    "RSS/AI/Market endpoints are still live."
+                    "The Neon PostgreSQL database is currently "
+                    "unreachable. Database-dependent endpoints "
+                    "are temporarily unavailable."
                 ),
                 "retry_after": 30,
             },
         )
+
     async with async_session_maker() as session:
         yield session
 
 
+# ============================================================
+# DATABASE HEALTH CHECK
+# ============================================================
+
 async def verify_db_connection() -> bool:
     """
-    Lightweight startup probe: runs SELECT 1 against Supabase to confirm
-    connectivity before the first real request hits the application.
-    Call this from your app lifespan or startup event.
+    Verify that SHESH9094 can communicate with Neon PostgreSQL.
+
+    Executes:
+        SELECT 1
+
+    Returns:
+        True  -> Neon is reachable
+        False -> connection failed
     """
+
     try:
         async with engine.connect() as conn:
-            await conn.execute(sqlalchemy.text("SELECT 1"))
-        logger.info("✅ Database connection verified — Supabase PostgreSQL is reachable.")
+            result = await conn.execute(
+                sqlalchemy.text("SELECT 1")
+            )
+
+            value = result.scalar()
+
+            if value != 1:
+                logger.error(
+                    "Neon database health check returned unexpected result: %s",
+                    value,
+                )
+                return False
+
+        logger.info(
+            "Database connection verified | provider=Neon PostgreSQL"
+        )
+
         return True
+
     except Exception as exc:
-        logger.error("❌ Database connection FAILED: %s", exc)
+        logger.error(
+            "Neon PostgreSQL connection FAILED: %s",
+            exc,
+        )
         return False

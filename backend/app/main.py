@@ -17,12 +17,8 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 # ── CORE IMPORTS ──
 from app.api import api_router
 from app.core.config import settings
-from app.core.database import engine, Base, verify_db_connection
+from app.core.database import engine, verify_db_connection
 from app.security.middleware import add_security_headers_middleware
-
-# Load models so Base.metadata is fully populated before create_all
-import app.models  # noqa: F401
-
 
 # ── STRUCTURED JSON LOGGING ──
 class _JsonFormatter(logging.Formatter):
@@ -69,12 +65,12 @@ async def lifespan(app: FastAPI):
     DB-dependent endpoints (auth, articles) return 503 when DB is down.
 
     TIMEOUT: DB probe capped at 5 seconds. In test environments connecting
-    to Supabase would block for 30s (pool_timeout). This prevents test hangs.
+    to the production database would block during startup. This prevents test hangs.
     """
     logger.info("startup", extra={"event": "startup", "service": "shesh9094"})
     db_ok = False
 
-    # Skip DB probe in test environments to prevent hanging on offline Supabase
+    # Skip DB probe in test environments to prevent unnecessary database connections
     _is_testing = os.environ.get("TESTING", "").lower() in ("1", "true", "yes")
     if _is_testing:
         logger.info("test_mode_skip_db_probe", extra={"event": "test_mode"})
@@ -84,13 +80,11 @@ async def lifespan(app: FastAPI):
 
     try:
         async def _startup_db():
-            async with engine.begin() as conn:
-                await conn.run_sync(Base.metadata.create_all)
             return await verify_db_connection()
 
         db_ok = await asyncio.wait_for(_startup_db(), timeout=float(os.environ.get("DB_STARTUP_TIMEOUT_SEC", "25")))
         if db_ok:
-            logger.info("db_ready", extra={"event": "db_schema_synced", "target": "supabase"})
+            logger.info("db_ready", extra={"event": "db_connected", "target": "neon"})
         else:
             logger.warning("⚠️  DB probe returned False — server starting in DEGRADED mode (RSS/AI endpoints still work)")
     except asyncio.TimeoutError:

@@ -80,3 +80,7 @@ SECRET_FORENSICS.md
 PHASE9A_EXPLOIT_REPORT.md
 AUTH_WAR_REPORT.md
 DEPENDENCY_WAR_REPORT.md
+
+# ----- Local Python virtual environment -----
+.venv/
+.python-version

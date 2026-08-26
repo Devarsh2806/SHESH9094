@@ -1,7 +1,7 @@
 """
 Test Configuration — SHESH9094
 =================================
-SECURITY FIX: Original conftest.py used the PRODUCTION Supabase database for all tests.
+SECURITY FIX: Tests must never use the production Neon database.
 Any successful test would write to and delete from the live DB.
 
 FIX APPLIED:
@@ -16,7 +16,7 @@ import pytest
 import asyncio
 import os
 
-# ── CRITICAL: Set TESTING=1 BEFORE importing app to skip Supabase startup probe ──
+# ── CRITICAL: Set TESTING=1 BEFORE importing app to skip the production DB startup probe ──
 # Without this, each test module creation triggers a 5-second DB connection timeout.
 os.environ["TESTING"] = "1"
 
@@ -56,14 +56,12 @@ app.dependency_overrides[get_db] = _get_test_db
 
 
 @pytest.fixture(scope="session", autouse=True)
-def event_loop():
-    """Session-scoped event loop for async tests."""
-    loop = asyncio.new_event_loop()
-    asyncio.set_event_loop(loop)
-    # Initialize the in-memory test DB schema
-    loop.run_until_complete(_init_test_db())
-    yield loop
-    loop.close()
+def initialize_test_database():
+    """Initialize the in-memory SQLite schema once for the test session."""
+    import asyncio
+
+    asyncio.run(_init_test_db())
+    yield
 
 
 @pytest.fixture(scope="module")
