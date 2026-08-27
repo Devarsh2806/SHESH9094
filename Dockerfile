@@ -31,7 +31,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY backend/ ./backend/
 
 # Move the compiled React frontend from Stage-1 into the FastAPI static directory so FastAPI can serve it
-COPY --from=build /app/frontend/dist ./backend/static
+COPY --from=build /app/frontend/dist ./backend/app/static
 
 EXPOSE 8000
 ENV PORT=8000
