@@ -10,7 +10,7 @@
 | :--- | :--- | :--- |
 | **Frontend** | Vercel | Global CDN + Edge Functions (Auto-scaling). |
 | **Backend API** | Railway.app | Persistent Python environment with auto-health checks. |
-| **Database** | Supabase | Managed PostgreSQL with logical replication for 100M+ users. |
+| **Database** | Neon PostgreSQL | Managed PostgreSQL with serverless scaling and branching. |
 | **AI Inference** | Groq Cloud | Sub-second latency for Truth-Tech extraction. |
 
 ---
@@ -22,7 +22,7 @@ Add these to your **Railway > Variables** and **Vercel > Environment Variables**
 | Variable | Recommended Production Value |
 | :--- | :--- |
 | `ENV` | `production` |
-| `DATABASE_URL` | `postgresql://[USER]:[PASS]@[DB_HOST]:5432/postgres` (From Supabase) |
+| `DATABASE_URL` | `postgresql+asyncpg://[USER]:[PASS]@[NEON_HOST]/neondb?sslmode=require` (From Neon) |
 | `SECRET_KEY` | [GENERATE A NEW 64-CHAR RANDOM STRING] |
 | `ALLOWED_ORIGINS` | `https://shesh9094.vercel.app` (Lock this for security!) |
 | `GROQ_API_KEY` | [Your Groq production key] |
@@ -48,7 +48,7 @@ As a bootstrapped Ahmedabad founder, use these commands to monitor costs:
 
 - **Daily Check**: Verify HuggingFace Inference usage levels.
 - **Log Audit**: Check Railway logs for 500 errors caught by the **Sentinel Middleware**.
-- **Backup**: Run a weekly `pg_dump` on the Supabase instance.
+- **Backup**: Run a weekly `pg_dump` against the Neon PostgreSQL database.
 
 ---
 > [!WARNING]

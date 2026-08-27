@@ -498,7 +498,7 @@ Document the 7-layer security model:
 
 Document the 3-phase scaling strategy:
 
-- Phase 1 (0–1M users): Current deployment (Railway + Supabase + Upstash)
+- Phase 1 (0–1M users): Current deployment (Railway + Neon PostgreSQL + Upstash)
 - Phase 2 (1M–10M): Microservice extraction, read replicas, PgBouncer
 - Phase 3 (10M–130M): Kubernetes, Kafka, global CDN, DB sharding
 
@@ -897,7 +897,7 @@ Document the production deployment:
 
 - Vercel frontend configuration (vercel.json, environment variables)
 - Railway backend configuration (Dockerfile, health check endpoint)
-- Supabase database setup (connection string, RLS policies)
+- Neon PostgreSQL database setup (connection string, access policies)
 - Upstash Redis configuration
 - Cloudflare DNS and CDN setup
 - Firebase push notification setup (service account, FCM)
@@ -1130,7 +1130,7 @@ Step-by-step production deployment:
 
 - Vercel frontend deployment
 - Railway backend deployment
-- Supabase database setup
+- Neon PostgreSQL database setup
 - Environment variable configuration
 
 ---

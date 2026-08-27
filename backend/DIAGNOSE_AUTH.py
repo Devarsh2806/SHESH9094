@@ -28,7 +28,7 @@ async def diagnose():
 
     # 2. Token Issuance Mock
     print(f"\n[2] TOKEN ISSUANCE TEST:")
-    test_email = "220170111076@gtu.edu.in"
+    test_email = "diagnostic@example.com"
     try:
         token = create_access_token(subject=test_email)
         print(f"  > Access Token Generated: SUCCESS")
@@ -62,7 +62,8 @@ async def diagnose():
                 print(f"  > Is Active: {user.is_active}")
             else:
                 print(f"  > Node Discovery: FAILED (User not found in DB)")
-                print(f"  > ACTION REQUIRED: Run migrate_sh9094.py or register the user.")
+                print(f"  > ACTION REQUIRED: Verify Alembic is at head, then register the user.")
+                print(f"  > Run: PYTHONPATH=backend python -m alembic -c backend/alembic.ini current")
         except Exception as e:
             print(f"  > Node Discovery: CRITICAL ERROR ({str(e)})")
 

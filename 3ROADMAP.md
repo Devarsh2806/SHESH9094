@@ -484,12 +484,12 @@ git commit -m "chore(security): implement blockchain verification, cross-device 
 | Apr 16 | Locust load test: 200 concurrent users, 5-minute sustained load, <500ms P95 target | tests/load/locustfile.py |
 | Apr 17 | Database optimization — EXPLAIN ANALYZE on all major queries, N+1 elimination, index verification | db/optimize_queries.sql |
 | Apr 18 | GitHub Actions CI/CD finalization — lint → test → build → staging → E2E → production pipeline | .github/workflows/ |
-| Apr 19 | **FINAL PRODUCTION DEPLOYMENT** — Vercel (frontend), Railway (API), Supabase (DB), Cloudflare (CDN) | DEPLOYMENT.md |
+| Apr 19 | **FINAL PRODUCTION DEPLOYMENT** — Vercel (frontend), Railway (API), Neon PostgreSQL (DB), Cloudflare (CDN) | DEPLOYMENT.md |
 
 **Week 15 Production Deployment Checklist:**
 - [ ] Frontend deployed: shesh9094.vercel.app — HTTPS active, CDN configured
 - [ ] Backend deployed: shesh9094-api.railway.app — all endpoints functional
-- [ ] Database: Supabase PostgreSQL — migrations applied, mock data seeded
+- [ ] Database: Neon PostgreSQL — migrations applied, mock data seeded
 - [ ] Redis: Upstash free tier — cache working, pub/sub functional
 - [ ] Elasticsearch: Bonsai free tier / self-hosted — indices active
 - [ ] Firebase: push notifications active (Spark free plan)
@@ -500,7 +500,7 @@ git commit -m "chore(security): implement blockchain verification, cross-device 
 - [ ] PWA installable on all 7 device types — VERIFIED
 - [ ] APK download link active and functional
 - [ ] All environment variables secured in Railway/Vercel vault
-- [ ] Database backups: Supabase automatic backup verified
+- [ ] Database backups: Neon PostgreSQL backup process verified
 - [ ] SSL/HTTPS: active on all domains and subdomains
 
 ```bash
@@ -545,7 +545,7 @@ git push origin v1.0.0
 |---|---|---|---|
 | FastAPI | 0.104+ | API framework | Free |
 | Python | 3.11+ | Core language | Free |
-| PostgreSQL | 16 | Primary DB | Supabase free |
+| PostgreSQL | 16 | Primary DB | Neon PostgreSQL |
 | Redis | 7 | Cache/PubSub | Upstash free |
 | Elasticsearch | 8.x | Semantic search | Bonsai free |
 | Celery | 5.3+ | Background tasks | Free |
@@ -586,7 +586,7 @@ git push origin v1.0.0
 |---|---|---|
 | Vercel | Frontend hosting | Hobby free |
 | Railway | Backend hosting | $5 credit/mo |
-| Supabase | PostgreSQL | 500MB free |
+| Neon PostgreSQL | Managed PostgreSQL |
 | Upstash | Redis | 10K req/day free |
 | Cloudflare | CDN + DDoS | Free |
 | Sentry | Error monitoring | 5K events/mo free |

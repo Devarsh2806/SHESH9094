@@ -15,7 +15,7 @@ Use this checklist to verify your repository before the final GTU upload (April 
 
 ## 🧠 3. Academic & Technical Rigor
 - [ ] **Novelties**: Are the 15 novelties cross-referenced in the report?
-- [ ] **Database**: Are all 50+ tables initialized (run `migrate_sh9094.py`)?
+- [ ] **Database**: Is the Neon PostgreSQL schema synchronized with Alembic (`e77ecdd6dbef`) and does `alembic check` report no new upgrade operations?
 - [ ] **API Specs**: Is the `/docs` endpoint fully documented with summaries and tags?
 
 ## 🎤 4. Viva Readiness

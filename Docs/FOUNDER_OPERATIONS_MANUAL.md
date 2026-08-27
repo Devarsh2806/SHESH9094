@@ -73,7 +73,7 @@ graph TD
 
 ### 3. Backend Operations (The CLI)
 
-As the Technical CEO, you may need to run manual operations on the **Railway.app / Supabase** environments.
+As the Technical CEO, you may need to run manual operations on the **Railway.app / Neon PostgreSQL** environments.
 
 #### Database Migrations
 
@@ -90,7 +90,7 @@ alembic upgrade head
 If you hire a CTO and need to give them access:
 
 ```sql
--- Connect to Supabase SQL Editor
+-- Connect to the Neon PostgreSQL database using the configured PostgreSQL client or Neon SQL Editor
 UPDATE users SET is_admin = true WHERE email = 'cto@sh90.io';
 ```
 

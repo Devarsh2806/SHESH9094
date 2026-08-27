@@ -247,13 +247,13 @@ Direct Android APK built via React Native + Expo (EAS Build) for GTU evaluation 
 
 ### 6.1 Technology Stack
 
-**Backend:** Python 3.11, FastAPI 0.104, PostgreSQL 16 (Supabase free), Redis 7 (Upstash free), Elasticsearch 8, Celery 5.3, SQLAlchemy 2.0
+**Backend:** Python 3.11, FastAPI 0.104, PostgreSQL 16 (Neon PostgreSQL), Redis 7 (Upstash free), Elasticsearch 8, Celery 5.3, SQLAlchemy 2.0
 
 **Frontend:** React 18, TypeScript 5, Vite 5, Tailwind CSS 3, Framer Motion 11, Redux Toolkit 2, TipTap 2, Three.js r128, Workbox 7
 
 **AI/ML (all free/open-source):** facebook/bart-large-cnn, facebook/bart-large-mnli, cardiffnlp/twitter-roberta-base-sentiment, sentence-transformers/all-MiniLM-L6-v2, Helsinki-NLP/opus-mt-*, spaCy en_core_web_sm, deepset/roberta-base-squad2, facebook/mms-tts, scikit-learn
 
-**Infrastructure (all free tier):** Vercel, Railway, Supabase, Upstash, Cloudflare, Firebase (Spark), Sentry, web3.storage, GitHub Actions
+**Infrastructure (all free tier):** Vercel, Railway, Neon PostgreSQL, Upstash, Cloudflare, Firebase (Spark), Sentry, web3.storage, GitHub Actions
 
 ### 6.2 Performance Optimization
 

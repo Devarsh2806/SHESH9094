@@ -2,29 +2,53 @@ services:
   shesh9094-db:
     image: postgres:16-alpine
     container_name: shesh9094_db
-    restart: always
+    restart: unless-stopped
+
     environment:
-      - POSTGRES_USER=admindev
-      - POSTGRES_PASSWORD=sheshdev1846
-      - POSTGRES_DB=shesh9094
+      POSTGRES_USER: shesh9094_local
+      POSTGRES_PASSWORD: shesh9094_local_dev_change_me
+      POSTGRES_DB: shesh9094_local
+
     ports:
-      - "5433:5432"  # Using 5433 to avoid clashing with your local Postgres
+      - "5433:5432"
+
     volumes:
       - postgres_data:/var/lib/postgresql/data
+
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U shesh9094_local -d shesh9094_local"
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
 
   shesh9094-app:
     build:
       context: .
       dockerfile: Dockerfile
+
     container_name: shesh9094_app
+
     ports:
       - "8000:8000"
+
     environment:
-      - DATABASE_URL=postgresql+asyncpg://admindev:sheshdev1846@shesh9094-db:5432/shesh9094
-      - ENVIRONMENT=production
-      - PROJECT_NAME=SHESH9094_DIAMOND
+      ENVIRONMENT: development
+      PROJECT_NAME: SHESH9094_DIAMOND
+
+      # IMPORTANT:
+      # This Docker configuration is for LOCAL development only.
+      # Production uses Neon through backend/.env.
+      DATABASE_URL: postgresql+asyncpg://shesh9094_local:shesh9094_local_dev_change_me@shesh9094-db:5432/shesh9094_local
+
     depends_on:
-      - shesh9094-db
+      shesh9094-db:
+        condition: service_healthy
+
 
 volumes:
   postgres_data:

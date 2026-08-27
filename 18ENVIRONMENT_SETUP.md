@@ -203,7 +203,7 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_USER: shesh9094
-      POSTGRES_PASSWORD: shesh9094_dev_password
+      POSTGRES_PASSWORD: shesh9094_local_dev_change_me
       POSTGRES_DB: shesh9094_dev
     ports:
       - "5432:5432"
@@ -246,9 +246,9 @@ volumes:
 Create file: `C:/projects/shesh9094/backend/.env`
 
 ```bash
-# ── DATABASE ──────────────────────────────────────────────────────
-DATABASE_URL=postgresql+asyncpg://shesh9094:shesh9094_dev_password@localhost:5432/shesh9094_dev
-DATABASE_URL_SYNC=postgresql://shesh9094:shesh9094_dev_password@localhost:5432/shesh9094_dev
+# ── DATABASE — NEON POSTGRESQL ────────────────────────────────────
+# Never commit the real Neon credentials.
+DATABASE_URL=postgresql+asyncpg://USER:PASSWORD@YOUR-NEON-HOST.neon.tech/neondb?sslmode=require
 
 # ── REDIS ─────────────────────────────────────────────────────────
 REDIS_URL=redis://:shesh9094_redis_dev@localhost:6379/0

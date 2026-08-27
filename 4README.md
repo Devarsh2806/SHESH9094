@@ -92,7 +92,7 @@ SHESH9094 is **not a news app**. It is a **comprehensive AI-powered knowledge op
 
 ### Backend (Free Tier)
 ```
-Python 3.11+ | FastAPI 0.104+ | PostgreSQL 16 (Supabase free)
+Python 3.11+ | FastAPI 0.104+ | PostgreSQL 16 (Neon PostgreSQL)
 Redis 7 (Upstash free) | Elasticsearch 8 (Bonsai free) | Celery 5.3+
 SQLAlchemy 2.0 | Alembic | WebSockets | HuggingFace Inference API (free)
 ```
@@ -120,7 +120,7 @@ Recharts + D3.js (visualizations) | Swiper.js 11 (carousels)
 
 ### Infrastructure (All Free Tier)
 ```
-Vercel (frontend) | Railway (backend) | Supabase (PostgreSQL)
+Vercel (frontend) | Railway (backend) | Neon (PostgreSQL)
 Upstash (Redis) | Cloudflare (CDN + DDoS) | Firebase (push notifications)
 Sentry (monitoring) | web3.storage (IPFS/blockchain) | GitHub Actions (CI/CD)
 ```
@@ -267,7 +267,8 @@ git clone https://github.com/shesh9094/shesh9094.git && cd shesh9094
 
 **Backend (.env):**
 ```env
-DATABASE_URL=postgresql+asyncpg://user:pass@localhost:5432/shesh9094
+# Production PostgreSQL — Neon
+DATABASE_URL=postgresql+asyncpg://USER:pass@YOUR-NEON-HOST.neon.tech/neondb?sslmode=require
 REDIS_URL=redis://localhost:6379
 ELASTICSEARCH_URL=http://localhost:9200
 SECRET_KEY=your-super-secret-key
@@ -384,7 +385,7 @@ cd tests/load && locust -f locustfile.py --headless -u 200 -r 10 --run-time 5m
 
 **Institution:** Gujarat Technological University (GTU)
 **Project Type:** Final Year Major Project | Academic Year 2025–2026
-**AI Tools Used:** HuggingFace (free models), NewsAPI (free tier), Firebase (Spark free), Cloudflare (free), Supabase (free)
+**AI Tools Used:** HuggingFace (free models), NewsAPI (free tier), Firebase (Spark free), Cloudflare (free), Neon PostgreSQL
 
 ---
 

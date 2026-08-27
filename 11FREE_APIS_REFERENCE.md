@@ -14,7 +14,7 @@
 |---|---|---|---|---|
 | HuggingFace Inference API | All AI/ML inference | 30K input chars/month (free tier) | huggingface.co | ₹0 |
 | NewsAPI.org | News aggregation | 100 requests/day (developer) | newsapi.org | ₹0 |
-| Supabase | PostgreSQL hosting | 500MB DB, 2GB bandwidth | supabase.com | ₹0 |
+| Neon PostgreSQL | Managed PostgreSQL hosting | Production PostgreSQL database | neon.tech | ₹0* |
 | Upstash Redis | Redis cache | 10,000 commands/day | upstash.com | ₹0 |
 | Vercel | Frontend hosting | 100GB bandwidth/month | vercel.com | ₹0 |
 | Railway | Backend hosting | $5 credit/month | railway.app | ~₹400 |
@@ -318,18 +318,15 @@ GNEWS_API_KEY=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 
 ## 🗄️ SECTION 3: DATABASE SERVICES
 
-### 3.1 Supabase (PostgreSQL — Free)
+### 3.1 Neon PostgreSQL — Production Database
 ```bash
-# Signup: https://supabase.com
-# Free tier: 500MB database, 2GB bandwidth, 50MB file storage
-# Includes: PostgreSQL 15, Row Level Security, Realtime, Storage
+# Provider: Neon PostgreSQL
+# Neon PostgreSQL managed database
+# PostgreSQL database with TLS-secured connections
 ```
 
 ```env
-DATABASE_URL=postgresql+asyncpg://postgres:[password]@db.[project-ref].supabase.co:5432/postgres
-SUPABASE_URL=https://[project-ref].supabase.co
-SUPABASE_ANON_KEY=eyJ...
-SUPABASE_SERVICE_ROLE_KEY=eyJ...  # KEEP SECRET — never expose to frontend
+DATABASE_URL=postgresql+asyncpg://[USER]:[PASSWORD]@[NEON_HOST]/[DATABASE]?sslmode=require
 ```
 
 ```python
@@ -816,8 +813,8 @@ ENVIRONMENT=development  # development | staging | production
 DEBUG=True
 SECRET_KEY=your-super-secret-key-minimum-32-chars-change-this
 
-# Database (Supabase Free)
-DATABASE_URL=postgresql+asyncpg://postgres:[password]@db.[ref].supabase.co:5432/postgres
+# Database (Neon PostgreSQL)
+DATABASE_URL=postgresql+asyncpg://[USER]:[PASSWORD]@[NEON_HOST]/[DATABASE]?sslmode=require
 
 # Cache (Upstash Redis Free)
 REDIS_URL=rediss://default:[password]@[region]-[name].upstash.io:6379
@@ -879,7 +876,7 @@ CELERY_RESULT_BACKEND=rediss://default:[password]@[region]-[name].upstash.io:637
 |---|---|---|
 | HuggingFace API 429 | Rate limit | Serve cached response from Redis; queue request for retry |
 | NewsAPI 100/day | Daily reset | Switch to RSS feeds (unlimited, always available) |
-| Supabase 500MB | Disk full | Archive old articles to Supabase Storage (2GB free) |
+| Neon PostgreSQL | Database capacity reached | Archive or remove obsolete data according to the retention policy |
 | Upstash 10K/day | Daily reset | Reduce cache TTLs; only cache highest-traffic endpoints |
 | Firebase FCM | Unlimited | No fallback needed |
 | SendGrid 100/day | Daily limit | Queue emails; send next day; use OTP via backup (TOTP) |

@@ -945,7 +945,7 @@ Socket.io + Redis pub/sub. Collaborative editing, live notifications, live news 
 Sentry free tier error monitoring. Automatic alerting. Health check endpoints at /health and /ready. Auto-restart on crash via Railway.
 
 ### U9: Automated Database Backups
-Daily PostgreSQL backups via Supabase automatic backup. 30-day retention.
+Daily PostgreSQL backups for the Neon production database, with retention according to the configured backup policy.
 
 ### U10: Regional Language OCR
 Google Cloud Vision API free tier (1000 units/month). Mobile camera newspaper scanning. Column-aware layout analysis for Indian regional scripts.

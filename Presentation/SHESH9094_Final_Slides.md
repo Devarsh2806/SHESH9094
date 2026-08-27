@@ -28,9 +28,9 @@
 ### Slide 4: Tech Stack (The "Unicorn" Stack)
 
 - **Frontend**: React 19, TypeScript, Vite, Framer Motion, Three.js (3D Graph).
-- **Backend**: FastAPI (Python), PostgreSQL (Supabase), Redis (Caching), Celery (Workers).
+- **Backend**: FastAPI (Python), PostgreSQL (Neon), Redis (Caching), Celery (Workers).
 - **AI Models**: HuggingFace Inference API (BART-Large, RoBERTa).
-- **DevOps**: Vercel (CD/CI), Railway (Containers), Supabase (Auth/DB).
+- **DevOps**: Vercel (CD/CI), Railway (Containers), Neon PostgreSQL (DB).
 
 ### Slide 5: Feature Spotlight — Truth-Tech™
 

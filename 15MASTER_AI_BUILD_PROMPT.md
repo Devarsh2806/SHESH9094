@@ -104,7 +104,7 @@ TECHNOLOGY STACK (MANDATORY — DO NOT DEVIATE)
 BACKEND:
 - Language: Python 3.11+
 - Framework: FastAPI 0.104+ with lifespan context manager
-- Database: PostgreSQL 16 (Supabase free tier in production)
+- Database: PostgreSQL 16 (Neon PostgreSQL in production)
 - ORM: SQLAlchemy 2.0+ async with Alembic migrations
 - Cache: Redis 7 (Upstash free tier)
 - Search: Elasticsearch 8.x (Bonsai free tier)
@@ -160,7 +160,7 @@ AI/ML STACK (All Free/Open Source via HuggingFace):
 DEPLOYMENT (All Free Tier):
 - Frontend: Vercel (Hobby)
 - Backend: Railway ($5 credit/month)
-- Database: Supabase (500MB free)
+- Database: Neon PostgreSQL
 - Redis: Upstash (10K req/day free)
 - Search: Bonsai (125MB free)
 - CDN + DDoS: Cloudflare (free)

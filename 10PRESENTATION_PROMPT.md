@@ -68,7 +68,7 @@ PROBLEMS SOLVED:
 4. Teachers spending 3-5 hours weekly formatting current affairs for class
 
 TECH STACK (emphasize free tier):
-- Backend: Python 3.11, FastAPI, PostgreSQL (Supabase free), Redis (Upstash free)
+- Backend: Python 3.11, FastAPI, PostgreSQL (Neon PostgreSQL), Redis (Upstash free)
 - AI/ML: 100% HuggingFace open-source models (zero inference cost)
 - Frontend: React 18, TypeScript, Vite, Tailwind CSS, Framer Motion, Redux Toolkit
 - Mobile: React Native + Expo (direct APK download)

@@ -23,7 +23,7 @@ STACK:
   Frontend: React 18 + TypeScript 5 + Vite 5 + Tailwind CSS 3 + Framer Motion 11
   AI/ML:    100% HuggingFace FREE models — ZERO OpenAI, ZERO paid AI APIs
   Mobile:   React Native + Expo → Direct Android APK
-  Infra:    Vercel (frontend) + Railway (backend) + Supabase (DB) + Cloudflare (CDN)
+  Infra:    Vercel (frontend) + Railway (backend) + Neon PostgreSQL (DB) + Cloudflare (CDN)
 
 ╔══════════════════════════════════════════════════════════════════════╗
 ║  NON-NEGOTIABLE RULES — VIOLATING ANY = REDO THAT TASK             ║
@@ -1361,7 +1361,7 @@ Git commit: "feat(week14): blockchain, OWASP clean, WCAG AA, all platforms verif
 
 WEEK 15: pytest 90%+ coverage, Playwright 12 E2E tests, Locust 200-user load test (P95<500ms).
 Database: EXPLAIN ANALYZE + add missing indexes. Bundle optimization (<1MB gzipped).
-Production: Vercel + Railway + Supabase + Cloudflare + Sentry + UptimeRobot all live.
+Production: Vercel + Railway + Neon PostgreSQL + Cloudflare + Sentry + UptimeRobot all live.
 GitHub Actions CI/CD with auto-rollback. Run FINAL CHECKLIST from RULE 15.
 Git commit: "feat(week15): 200-user load test PASSED, production deployed, CI/CD complete"
 
@@ -1379,7 +1379,7 @@ Git tag: v1.0.0 — GTU Final Year Project Production Release
 ```
 HF 503 (model loading)    → await asyncio.sleep(20); retry
 HF 429 (rate limit)       → return Redis cached result; if no cache return graceful fallback message
-Supabase SSL error         → add ssl=require to DATABASE_URL, set pool_pre_ping=True
+Neon PostgreSQL connection/SSL error → verify the Neon DATABASE_URL, TLS configuration, and pool_pre_ping=True.
 Upstash connection error   → URL must start with rediss:// (with double s for SSL)
 Bonsai disk full           → delete embeddings older than 30 days nightly
 Framer Motion hydration    → use suppressHydrationWarning on animated elements

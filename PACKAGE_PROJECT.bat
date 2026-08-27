@@ -32,8 +32,8 @@ if not exist venv (
 call venv\Scripts\activate.bat
 echo [*] Installing enterprise-grade dependencies...
 pip install -r requirements.txt
-echo [*] Patching database schema...
-python migrate_sh9094.py
+echo [*] Database schema management is handled by Alembic.
+echo [*] No database schema mutation is performed by the bundler.
 cd ..
 
 echo.

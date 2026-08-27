@@ -42,7 +42,7 @@ Background tasks are managed via **RabbitMQ/Redis** and executed by specialized 
 
 | Service | Purpose | Protocol |
 | --- | --- | --- |
-| **Supabase DB** | Primary Relational Store | PostgreSQL / TCP |
+| **Neon PostgreSQL** | Primary Relational Store |
 | **Upstash Redis** | Cache & Job Queue | Redis / RESP |
 | **Bonsai Search** | Semantic Indexing | Elasticsearch / HTTPS |
 | **Web3.Storage** | Blockchain Audit Trail | IPFS / JSON-RPC |

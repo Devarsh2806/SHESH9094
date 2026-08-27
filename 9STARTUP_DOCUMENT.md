@@ -209,7 +209,7 @@ Use of funds:
 ### Technical Infrastructure (Current — All Free Tier)
 - Frontend: Vercel (free hobby plan)
 - Backend: Railway (~₹400/mo)
-- Database: Supabase (500MB free)
+- Database: Neon PostgreSQL
 - AI Inference: HuggingFace (free tier)
 - Total monthly infra cost at launch: ~₹2,000/mo
 

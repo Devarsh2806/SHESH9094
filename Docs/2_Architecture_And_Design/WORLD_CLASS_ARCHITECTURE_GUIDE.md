@@ -22,7 +22,7 @@ mindmap
       SQLAlchemy ORM
       Groq Llama 3 API
     Data
-      Supabase Postgres
+      Neon PostgreSQL
       Redis Cache
       Stripe Payments
 ```
@@ -41,7 +41,7 @@ sequenceDiagram
     participant B as FastAPI Core (Railway)
     participant S as Security Sentinel
     participant AI as AI Neural Pipeline (Groq/HF)
-    participant DB as PostgreSQL (Supabase)
+    participant DB as PostgreSQL (Neon)
     
     U->>S: Request with JWT
     S->>B: Authorized Entry
@@ -86,7 +86,7 @@ graph TD
     subgraph "Data & Memory Layer"
         H --> J[Groq Cloud]
         H --> K[HuggingFace API]
-        E --> L[Supabase DB]
+        E --> L[Neon PostgreSQL]
         E --> M[Cloud Payments]
     end
 ```

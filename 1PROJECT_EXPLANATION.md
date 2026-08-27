@@ -569,7 +569,7 @@ Trust is not a score — it is a system of **visual signals** that together tell
 |---|---|---|---|
 | Python | 3.11+ | Core language | Open source |
 | FastAPI | 0.104+ | API framework | Open source |
-| PostgreSQL | 16 | Primary DB | Supabase free / Railway free |
+| PostgreSQL | 16 | Primary DB | Neon PostgreSQL |
 | Redis | 7 | Cache + PubSub | Upstash free (10K req/day) |
 | Elasticsearch | 8.x | Semantic search | Bonsai free / self-hosted |
 | Celery | 5.3+ | Task queue | Open source |
@@ -598,7 +598,7 @@ Trust is not a score — it is a system of **visual signals** that together tell
 | NewsAPI.org | News aggregation | 100 req/day (dev tier) |
 | HuggingFace Inference API | AI model inference | 30K char/month free |
 | Firebase (Google) | Push notifications | Spark plan free |
-| Supabase | PostgreSQL hosting | 500MB free |
+| Neon PostgreSQL | Managed PostgreSQL hosting | Production database |
 | Upstash Redis | Redis hosting | 10K req/day free |
 | Vercel | Frontend hosting | Hobby plan free |
 | Railway | Backend hosting | $5 credit/month |
@@ -776,7 +776,7 @@ Custom Prometheus metrics + ML-based anomaly prediction identifies abnormal erro
 ```
 Frontend: Vercel (shesh9094.vercel.app) — automatic, CDN-cached
 Backend:  Railway (shesh9094-api.railway.app) — Docker, auto-scaling
-Database: Supabase PostgreSQL + Upstash Redis — managed free tier
+Database: Neon PostgreSQL + Upstash Redis
 Search:   Self-hosted Elasticsearch on Railway
 CDN:      Cloudflare (free plan) — SSL, DDoS, edge caching
 Monitoring: Sentry + UptimeRobot — free tier
